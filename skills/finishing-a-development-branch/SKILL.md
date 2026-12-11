@@ -7,25 +7,39 @@ description: Use when implementation is complete, all tests pass, and you need t
 
 ## Overview
 
-**Core principle:** Verify tests → Detect environment → Present options → Execute choice → Clean up.
+**Core principle:** Commit the work → Verify → Detect environment → Present options → Execute choice → Clean up.
 
 **Announce at start:** "I'm using the finishing-a-development-branch skill to complete this work."
 
-## Step 1: Verify Tests
+## Step 1: Commit the Work
 
-Run the project's full test suite (`npm test` / `cargo test` / `pytest` / `go test ./...`).
+This fork's workflow never commits during execution, so the working tree
+is dirty when you get here. If it is, use the
+superpowers:categorize-changes skill: it proposes categories, your human
+partner confirms them, and the work becomes commits. Merge and push need
+commits to exist; the menu below comes after that.
 
-**If tests fail**, report the failures and stop — the menu comes after a green suite:
+**If the working tree is clean** (the work was already committed, or
+nothing changed): continue to Step 2.
+
+## Step 2: Verify
+
+Run the verification the work used: the project's full test suite
+(`npm test` / `cargo test` / `pytest` / `go test ./...`) when the plan or
+design said `Testing: yes`; the build/compile command when it said no.
+
+**If verification fails**, report the failures and stop — the menu comes
+after a green run:
 
 ```
-Tests failing (<N> failures). Must fix before completing:
+Verification failing (<N> failures). Must fix before completing:
 
 [Show failures]
 ```
 
-**If tests pass:** continue to Step 2.
+**If it passes:** continue to Step 3.
 
-## Step 2: Detect Environment
+## Step 3: Detect Environment
 
 ```bash
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
@@ -43,14 +57,14 @@ This determines which menu to show and how cleanup works:
 | `GIT_DIR != GIT_COMMON`, named branch | Standard 3 options | Provenance-based (see Step 6) |
 | `GIT_DIR != GIT_COMMON`, detached HEAD | Reduced 2 options (no merge) | Externally managed — leave in place |
 
-## Step 3: Determine Base Branch
+## Step 4: Determine Base Branch
 
 The base branch is whatever this work forked from — usually named in the
 plan, the conversation, or the branch's upstream. If it is not already
 known, ask: "This branch split from <your best guess> - is that correct?"
 Confirm before merging: merging into the wrong base is expensive to undo.
 
-## Step 4: Present Options
+## Step 5: Present Options
 
 **Normal repo and named-branch worktree — present exactly these 3 options:**
 
@@ -81,7 +95,7 @@ human partner explicitly asking for it (see "If your human partner asks to
 discard the work" below). Wait for their answer; the integration decision
 is theirs.
 
-## Step 5: Execute Choice
+## Step 6: Execute Choice
 
 ### Option 1: Merge Locally
 
@@ -156,13 +170,13 @@ Then clean up the worktree (Step 6) and force-delete the branch:
 git branch -D <feature-branch>
 ```
 
-## Step 6: Cleanup Workspace
+## Step 7: Cleanup Workspace
 
 **Runs for Option 1 and confirmed discards.** Options 2 and 3 always
 preserve the worktree. Both callers have already changed directory to the
 main repo root — worktree removal must run from outside the worktree —
 and use the `GIT_DIR`/`GIT_COMMON`/`WORKTREE_PATH` values captured in
-Step 2, from before that directory change.
+Step 3, from before that directory change.
 
 **If `GIT_DIR == GIT_COMMON`:** Normal repo, no worktree to clean up. Done.
 

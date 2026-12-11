@@ -30,15 +30,16 @@ Subagent (general-purpose):
     Read the implementer's report (fix reports are appended at the end):
     [REPORT_FILE]
 
-    **Fix base:** [FIX_BASE_SHA] (the head the previous review saw)
-    **Head:** [HEAD_SHA]
+    **Base:** [BASE_SHA] (the commit the branch started from)
+    **Head:** working tree (uncommitted changes — this workflow never commits)
     **Diff file:** [DIFF_FILE]
 
-    Read the diff file once — it contains the fix commits, a stat summary,
-    and the fix diff with surrounding context. Do not re-run git commands.
+    Read the diff file once — it contains the working-tree status, a stat
+    summary, and the changes since BASE with surrounding context. The
+    package is cumulative across tasks and fix rounds; scope your verdicts
+    by the findings list and the fix report. Do not re-run git commands.
     If the diff file is missing, fetch the diff yourself:
-    `git diff --stat [FIX_BASE_SHA]..[HEAD_SHA]` and
-    `git diff [FIX_BASE_SHA]..[HEAD_SHA]`.
+    `git diff --stat [BASE_SHA]` and `git diff [BASE_SHA]`.
 
     Your review is read-only on this checkout. Do not mutate the working
     tree, the index, HEAD, or branch state in any way.
@@ -107,9 +108,9 @@ Subagent (general-purpose):
 - `[FINDINGS]` — the Critical/Important findings and spec gaps from the
   previous review, copied verbatim, one per bullet
 - `[REPORT_FILE]` — the implementer's report file (fix reports appended)
-- `[FIX_BASE_SHA]` — the head the previous review saw
-- `[HEAD_SHA]` — current commit
-- `[DIFF_FILE]` — the path `bash scripts/review-package PLAN_FILE FIX_BASE HEAD` printed
+- `[BASE_SHA]` — the commit the branch started from (the same for every
+  task; the working tree's uncommitted changes are what gets reviewed)
+- `[DIFF_FILE]` — the path `bash scripts/review-package PLAN_FILE BASE WORKTREE` printed
   (run by its absolute path, from the working tree you're executing in)
 
 **Re-reviewer returns:** per-finding verdicts (ADDRESSED / NOT ADDRESSED),

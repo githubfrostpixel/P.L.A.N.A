@@ -23,12 +23,22 @@ Subagent (general-purpose):
     ## Git Range to Review
 
     **Base:** [BASE_SHA]
-    **Head:** [HEAD_SHA]
+    **Head:** [HEAD_SHA] — a commit SHA, or the literal word WORKTREE for
+    uncommitted working-tree changes (this workflow's default; nothing
+    commits during execution)
 
     ```bash
+    # Committed range:
     git diff --stat [BASE_SHA]..[HEAD_SHA]
     git diff [BASE_SHA]..[HEAD_SHA]
+
+    # Uncommitted work (HEAD_SHA is WORKTREE):
+    git status --porcelain
+    git diff --stat [BASE_SHA]
+    git diff [BASE_SHA]
     ```
+    Untracked files are listed by `git status` but absent from `git diff`;
+    Read them directly when they are part of the change under review.
 
     ## The spec is a vision document
 
@@ -80,7 +90,8 @@ Subagent (general-purpose):
     - Security concerns?
     - Integrates cleanly with surrounding code?
 
-    **Testing:**
+    **Testing (when the work included tests; when the plan says Testing: no,
+    judge the build/compile verification instead):**
     - Tests verify real behavior, not mocks?
     - Edge cases covered?
     - Integration tests where they matter?
@@ -155,7 +166,8 @@ Subagent (general-purpose):
 - `[DESCRIPTION]` — brief summary of what was built
 - `[PLAN_OR_REQUIREMENTS]` — what it should do (plan file path, task text, or requirements)
 - `[BASE_SHA]` — starting commit
-- `[HEAD_SHA]` — ending commit
+- `[HEAD_SHA]` — ending commit, or the literal word WORKTREE for
+  uncommitted working-tree changes
 
 **Reviewer returns:** Strengths, Issues (Critical / Important / Minor), Recommendations, Assessment
 

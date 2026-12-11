@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
 # Close one task of an inline plan execution in a single call: run the task's
-# test command, keep its full output in the workspace, print the tail, and —
-# only if the command succeeded — append the completion line to the ledger.
-# A failing command records nothing: the task is not complete.
+# verification command, keep its full output in the workspace, print the
+# tail, and — only if the command succeeded — append the completion line to
+# the ledger. A failing command records nothing: the task is not complete.
 #
-# Usage: task-done PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]
-#   BASE is the SHA task-start printed; the completion line records BASE..HEAD.
-# Exit: the test command's exit status.
+# This workflow never commits: the completion line records the working
+# tree's diff against BASE instead of a commit range. BASE is the same
+# commit for every task of the plan, so the stat is cumulative across
+# tasks; each task's own scope lives in its brief and report.
+#
+# Usage: task-done PLAN_FILE TASK_NUMBER BASE -- VERIFY_COMMAND [ARGS...]
+# Exit: the command's exit status.
 set -euo pipefail
 
 if [ $# -lt 5 ] || [ "$4" != "--" ]; then
-  echo "usage: task-done PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]" >&2
+  echo "usage: task-done PLAN_FILE TASK_NUMBER BASE -- VERIFY_COMMAND [ARGS...]" >&2
   exit 2
 fi
 
@@ -20,8 +24,8 @@ base=$3
 shift 4
 sdd="$(cd "$(dirname "$0")/../../subagent-driven-development/scripts" && pwd)"
 
-# The repository the workspace and ledger belong to (see sdd-repo); BASE and
-# HEAD are read there, not in the bare cwd.
+# The repository the workspace and ledger belong to (see sdd-repo); BASE is
+# read there, not in the bare cwd.
 repo=$("${BASH:-bash}" "$sdd/sdd-repo" --with-commit)
 git -C "$repo" rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
 
@@ -50,6 +54,13 @@ fi
 
 last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1) || last="(no output)"
 [ -f "$ledger" ] || printf '# SDD ledger — plan: %s\n' "$plan" > "$ledger"
-line="Task $n: complete (commits $(git -C "$repo" rev-parse --short=7 "$base")..$(git -C "$repo" rev-parse --short=7 HEAD), tests: $cmd → $last)"
+stat=$(git -C "$repo" diff --shortstat "$base")
+stat=${stat# }
+untracked=$(git -C "$repo" status --porcelain | grep -c '^??' || true)
+tree="${stat:-no tracked changes vs $base}"
+if [ "${untracked:-0}" -gt 0 ]; then
+  tree="$tree, $untracked untracked file(s)"
+fi
+line="Task $n: complete (tree $tree, verify: $cmd → $last)"
 printf '%s\n' "$line" >> "$ledger"
 echo "ledger: $line"

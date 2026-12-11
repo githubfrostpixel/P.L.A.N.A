@@ -4,9 +4,11 @@ Part of superpowers:subagent-driven-development. Every task in the plan is
 complete.
 
 The final whole-branch review gets a package too: run
-`bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` by its absolute path,
+`bash scripts/review-package PLAN_FILE MERGE_BASE WORKTREE` by its absolute path,
 from the working tree you're executing in (MERGE_BASE = the commit the
-branch started from, e.g. `git merge-base main HEAD`) and include the
+branch started from, e.g. `git merge-base main HEAD`; the literal word
+`WORKTREE` packages the working tree's uncommitted changes against it —
+this workflow never commits) and include the
 printed path in the final review dispatch, so the final reviewer reads
 one file instead of re-deriving the branch diff with git commands. Dispatch
 on the most capable available model (see SKILL.md's Model Selection), using
@@ -20,8 +22,8 @@ with the complete findings list — not one fixer per finding.
 Per-finding fixers each rebuild context and re-run suites; a real
 session's final-review fix wave cost more than all its tasks combined.
 Then run exactly one scoped re-review of the fix wave
-(`bash scripts/review-package PLAN_FILE FIX_BASE HEAD` by its absolute path,
-from the working tree you're executing in, over the fix range,
+(`bash scripts/review-package PLAN_FILE MERGE_BASE WORKTREE` by its absolute path,
+from the working tree you're executing in, over the same working-tree package,
 [re-review-prompt.md](../re-review-prompt.md)).
 Adjudicate any residual findings as in the fix loop's breaker
 (references/fix-loop.md): park with rulings, or rule on the load-bearing
@@ -41,9 +43,11 @@ took on your human partner's behalf reach them — they read it and rework
 whatever you got wrong. A ruling that dies with the workspace was a decision
 made in secret.
 
-When the final whole-branch review is clean and its fixes are merged,
-delete this plan's workspace (`rm -rf <workspace>`) — the git history is
-the record now. Sibling directories belong to other plans; leave them
+When the final whole-branch review is clean, delete this plan's workspace
+(`rm -rf <workspace>`) — this workflow never commits, so the record is the
+final message (rulings, deferrals) and the working tree; both must carry
+everything first. Sibling directories belong to other plans; leave them
 alone.
 
-Use superpowers:finishing-a-development-branch.
+Use superpowers:categorize-changes to sort and commit the changes, then
+superpowers:finishing-a-development-branch.

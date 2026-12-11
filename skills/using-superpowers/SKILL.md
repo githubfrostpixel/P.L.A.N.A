@@ -30,6 +30,14 @@ When multiple skills apply, process skills come first — they set the approach,
 - "Let's build X" → superpowers:brainstorming first, then implementation skills.
 - "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
 
+## Commits Belong to Your Human Partner
+
+Never commit on your own initiative — not per task, not at the end, not
+"to keep things safe". When work is done and the working tree is dirty,
+use the superpowers:categorize-changes skill: it proposes how the changes
+group into categories, your human partner confirms it, and only then do
+commits happen.
+
 ## Red Flags
 
 These thoughts mean STOP—you're rationalizing:

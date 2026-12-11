@@ -23,9 +23,13 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 
 ## How to Request
 
-**1. Get git SHAs:**
+**1. Determine the review range:**
+
 ```bash
-BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
+BASE_SHA=$(git merge-base origin/main HEAD)  # or the recorded task BASE
+# Uncommitted work (this fork's default — nothing commits during execution):
+# the range is BASE_SHA..working tree; pass "WORKTREE" as HEAD_SHA below.
+# Committed work:
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
@@ -37,7 +41,7 @@ Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md
 - `{DESCRIPTION}` - Brief summary of what you built
 - `{PLAN_OR_REQUIREMENTS}` - What it should do
 - `{BASE_SHA}` - Starting commit
-- `{HEAD_SHA}` - Ending commit
+- `{HEAD_SHA}` - Ending commit, or the literal word WORKTREE for uncommitted changes
 
 **3. Act on feedback:**
 - Fix Critical issues immediately
@@ -52,14 +56,13 @@ Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md
 
 You: Let me request code review before proceeding.
 
-BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | cut -d' ' -f1)
-HEAD_SHA=$(git rev-parse HEAD)
+BASE_SHA=$(git merge-base origin/main HEAD)
 
 [Dispatch code reviewer subagent]
   DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
   PLAN_OR_REQUIREMENTS: Task 2 from docs/superpowers/plans/deployment-plan.md
   BASE_SHA: a7981ec
-  HEAD_SHA: 3df7661
+  HEAD_SHA: WORKTREE (uncommitted working-tree changes)
 
 [Subagent returns]:
   Strengths: Clean architecture, real tests
