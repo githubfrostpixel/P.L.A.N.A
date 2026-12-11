@@ -7,7 +7,7 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 ## Overview
 
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. The spec's testing decision. No commits — changes stay in the working tree until superpowers:categorize-changes sorts them at the end.
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
@@ -33,21 +33,26 @@ This structure informs the task decomposition. Each task should produce self-con
 
 ## Task Right-Sizing
 
-A task is the smallest unit that carries its own test cycle and is worth a
-fresh reviewer's gate. When drawing task boundaries: fold setup,
+A task is the smallest unit that carries its own verification cycle (tests
+when deliverable, build/compile checks otherwise) and is worth a fresh
+reviewer's gate. When drawing task boundaries: fold setup,
 configuration, scaffolding, and documentation steps into the task whose
 deliverable needs them; split only where a reviewer could meaningfully
 reject one task while approving its neighbor. Each task ends with an
-independently testable deliverable.
+independently verifiable deliverable.
 
 ## Step Granularity
 
 **Each step is one action with a checkable result:**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
+- "Write the failing test" - step (only when the test is deliverable:
+  Testing yes, or a test the keep list names)
+- "Run it to make sure it fails" - step (same condition)
 - "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
-- "Commit" - step
+- "Run the tests and make sure they pass" - step (same condition;
+  otherwise, "Run the build/compile and confirm it passes" - step)
+- "Leave the changes in the working tree" - a plan never carries a commit
+  step: superpowers:categorize-changes groups and commits at the end,
+  with your human partner's approval
 
 ## Plan Document Header
 
@@ -67,6 +72,17 @@ independently testable deliverable.
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
 
+**Testing:** [carried verbatim from the spec's testing decision —
+`yes`, `no`, or `keep` with the named tests listed and the behavior each
+pins. When yes, tasks carry RED-GREEN test steps and the tests stay as
+deliverables. When keep, the named tests are deliverables with RED-GREEN
+steps in the task that builds them; any other test the implementer writes
+is throwaway and is deleted when its task completes. When no, no tests
+stay; each task ends with a verification step that runs the project's
+build/compile/typecheck command and names the output that means it
+passed, and throwaway tests used along the way are deleted with the
+task.]
+
 ## Global Constraints
 
 [The spec's project-wide requirements — version floors, dependency limits,
@@ -77,19 +93,28 @@ include this section.]
 ## Review Focus
 
 [The five input classes or failure modes the spec implies but no task's
-tests exercise that are most likely to bite a person using this software
-— one line each, naming the input or condition and the behavior a
+verification exercises that are most likely to bite a person using this
+software — one line each, naming the input or condition and the behavior a
 reasonable person would expect, most likely first. The spec is a vision
 document: it says what the software must do, not everything it will
 meet, and its silence on an input is not permission for that input to
 break the program. Write the list here, once, with the spec in front of
-you. Then, for each line, add the test that pins it to the task that
+you. Then, for each line, add the test — or, when no test is deliverable,
+the verification step — that pins it to the task that
 owns the code, in that task's own step style.]
 
 ---
 ```
 
 ## Task Structure
+
+The template below shows a Testing-yes task. When Testing is no, drop the
+test steps (Steps 1, 2, and 4 as shown) and the Test file entry; Step 3
+stays, and Step 4 becomes the build/compile verification. When Testing is
+keep, a task that builds a named test carries that test's RED-GREEN steps
+exactly as deliverables; tests beyond the keep list never appear as plan
+steps. Either way there is no commit step — the implementer leaves changes
+in the working tree.
 
 ````markdown
 ### Task N: [Component Name]
@@ -105,7 +130,8 @@ owns the code, in that task's own step style.]
   and return types. A task's implementer sees only their own task; this
   block is how they learn the names and types neighboring tasks use.]
 
-- [ ] **Step 1: Write the failing test**
+- [ ] **Step 1: Write the failing test** (only when the test is
+  deliverable)
 
 ```python
 def test_specific_behavior():
@@ -128,13 +154,6 @@ algorithm they do not determine.
 
 Run: `pytest tests/path/test.py::test_name -v`
 Expected: PASS
-
-- [ ] **Step 5: Commit**
-
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
-```
 ````
 
 ## What a Step Contains
@@ -150,7 +169,8 @@ of step carries what makes it unambiguous and nothing more:
   writes the body. A body appears only for an algorithm the signature and
   tests do not determine, or for exact copy the spec fixes.
 - **A verification step:** the command to run and the output that means it
-  passed.
+  passed. A test command when tests are deliverable (Testing yes, or a
+  keep-list test); the build/compile/typecheck command otherwise.
 - **A reference to another task:** that task's Interfaces block says what
   to use; the plan does not repeat that task's code.
 
@@ -170,7 +190,7 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
 
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose verification exercises it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test — or its verification step, when no tests are deliverable — added to the owning task. An empty section means you checked and found none, not that you skipped the check.
 
 **5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
 

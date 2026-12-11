@@ -32,16 +32,22 @@ Subagent (general-purpose):
     ## Diff Under Review
 
     **Base:** [BASE_SHA]
-    **Head:** [HEAD_SHA]
+    **Head:** working tree (uncommitted changes — this workflow never commits)
     **Diff file:** [DIFF_FILE]
 
-    Read the diff file once — it contains the commit list, a stat summary,
-    and the full diff with surrounding context, and it is your view of the
-    change. The diff's context lines ARE the changed files: do not Read a
-    changed file separately unless a hunk you must judge is cut off
-    mid-function — and say so in your report. Do not re-run git commands.
+    Read the diff file once — it contains the working-tree status, a stat
+    summary, and the full diff with surrounding context, and it is your
+    view of the change. The package covers every task's changes since BASE
+    cumulatively (BASE is the same commit for every task); the brief names
+    the files this task owns, so scope your verdicts there. Untracked new
+    files appear in the status section but not the diff — Read them
+    directly when the brief owns them. The diff's context lines ARE the
+    changed files: do not Read a changed file separately unless a hunk you
+    must judge is cut off mid-function — and say so in your report. Do not
+    re-run git commands.
     If the diff file is missing, fetch the diff yourself:
-    `git diff --stat [BASE_SHA]..[HEAD_SHA]` and `git diff [BASE_SHA]..[HEAD_SHA]`.
+    `git status --porcelain`, `git diff --stat [BASE_SHA]`, and
+    `git diff [BASE_SHA]`.
     Do not crawl the broader codebase. Inspect code outside the diff only
     to evaluate a concrete risk you can name — one focused check per named
     risk, and name both the risk and what you checked in your report.
@@ -72,9 +78,13 @@ Subagent (general-purpose):
 
     ## Tests
 
-    The implementer already ran the tests and reported results with TDD
-    evidence for exactly this code. Do not re-run the suite to confirm their
-    report. Run a test only when reading the code raises a specific doubt
+    When the plan says Testing: yes, the implementer already ran the tests
+    and reported results with TDD evidence for exactly this code. When
+    Testing is keep or no, tests beyond the plan's keep list are throwaway
+    — the controller deletes them after this task completes; that deletion
+    is planned, not a finding. Do not
+    re-run the suite to confirm their report. Run a test only when reading
+    the code raises a specific doubt
     that no existing run answers — and then a focused test, never a
     package-wide suite, race detector run, or repeated/high-count loop. If
     heavy validation seems warranted, recommend it in your report instead of
@@ -120,7 +130,8 @@ Subagent (general-purpose):
     - DRY without premature abstraction?
     - Edge cases handled?
 
-    **Tests:**
+    **Tests (only when the plan says Testing: yes — otherwise judge the
+    build/compile verification the task ran):**
     - Do the new and changed tests verify real behavior, not mocks?
     - Are the task's edge cases covered?
 
@@ -198,12 +209,12 @@ Subagent (general-purpose):
   are already in this template)
 - `[REPORT_FILE]` — REQUIRED: the file the implementer wrote its detailed
   report to
-- `[BASE_SHA]` — commit before this task
-- `[HEAD_SHA]` — current commit
+- `[BASE_SHA]` — the commit the branch started from (the same for every
+  task; the working tree's uncommitted changes are what gets reviewed)
 - `[DIFF_FILE]` — REQUIRED: the path the controller wrote the review
-  package to (`bash scripts/review-package PLAN_FILE BASE HEAD`, run by its
-  absolute path, from the working tree you're executing in, prints the unique
-  path it wrote; the package never enters the controller's context)
+  package to (`bash scripts/review-package PLAN_FILE BASE WORKTREE`, run by
+  its absolute path, from the working tree you're executing in, prints the
+  unique path it wrote; the package never enters the controller's context)
 
 **Reviewer returns:** Spec Compliance verdict (✅/❌/⚠️), Strengths, Issues
 (Critical/Important/Minor), Task quality verdict

@@ -33,9 +33,13 @@ Subagent (general-purpose):
 
     Once you're clear on requirements:
     1. Implement exactly what the task specifies
-    2. Write tests (following TDD if task says to)
+    2. Tests: when the task says Testing: yes, or builds a test the plan's
+       keep list names, follow TDD — that test is a deliverable and stays.
+       Otherwise you may write throwaway tests to develop and verify your
+       work, but anything not in the keep list is deleted after this task
+       completes — keep them in test files, never inline in production code
     3. Verify implementation works
-    4. Commit your work
+    4. Leave the changes in the working tree — never commit; commits happen once, at the end
     5. Self-review (see below)
     6. Report back
 
@@ -44,8 +48,10 @@ Subagent (general-purpose):
     **While you work:** If you encounter something unexpected or unclear, **ask questions**.
     It's always OK to pause and clarify. Don't guess or make assumptions.
 
-    While iterating, run the focused test for what you're changing; run the
-    full suite once before committing, not after every edit.
+    While iterating, run the focused verification (the covering test, or the
+    build/compile command when no tests are deliverable) for what you're
+    changing; run the full verification once before reporting, not after
+    every edit.
 
     ## You Do Not Dispatch Subagents
 
@@ -134,14 +140,19 @@ Subagent (general-purpose):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
     - Files changed
+    - Test files created, each marked keep (the plan's keep list names it)
+      or throwaway (the controller deletes it after this task completes)
     - Self-review findings (if any)
     - Any issues or concerns
 
     Then report back with ONLY (under 15 lines — the detail lives in the
     report file):
     - **Status:** DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
-    - Commits created (short SHA + subject)
-    - One-line test summary (e.g. "14/14 passing, output pristine")
+    - Files changed (paths — you never commit; the controller's
+      categorize-changes skill sorts and commits at the end)
+    - Test files created (keep or throwaway)
+    - One-line verification summary (e.g. "14/14 passing, output pristine"
+      or "build passes, no warnings")
     - Your concerns, if any
     - The report file path
 
