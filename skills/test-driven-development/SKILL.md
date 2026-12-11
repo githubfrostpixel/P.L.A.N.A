@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: Use when implementing a feature or bugfix whose plan or design says Testing yes, before writing implementation code - when the recorded decision is Testing no, verify with the build/compile command instead and do not load this skill
 ---
 
 # Test-Driven Development (TDD)
@@ -15,18 +15,35 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 ## When to Use
 
-**Always:**
+**When the plan or design says `Testing: yes`:**
 - New features
 - Bug fixes
 - Refactoring
 - Behavior changes
+
+**When it says `Testing: keep <named tests>`:** this skill governs the
+named tests — they are deliverables, built RED-GREEN in the task that
+owns them, and they stay when the work is done. Tests beyond the keep
+list are throwaway development tools (see below), not deliverables, and
+are exempt from this skill's permanence rules.
+
+**When it says `Testing: no`:** no tests stay. You may still write
+throwaway tests to develop and verify your work — but they are tools,
+not deliverables: they are deleted when their task completes. Verify
+each change for the record with the build/compile command — plus lint or
+typecheck where the project has them — and read the output. The decision
+was recorded in the design doc and carried into the plan; it is not yours
+to relitigate task by task.
 
 **Exceptions (ask your human partner):**
 - Throwaway prototypes
 - Generated code
 - Configuration files
 
-Thinking "skip TDD just this once"? Stop. That's rationalization.
+Thinking "skip TDD just this once" for a deliverable test? Stop. That's
+rationalization. Thinking "keep this throwaway test, it's useful"? Say
+so in your report — your human partner decides what stays, and until
+they do, it goes.
 
 ## The Iron Law
 
@@ -292,6 +309,7 @@ Extract validation for multiple fields if needed.
 
 ## Verification Checklist
 
+For deliverable tests — `Testing: yes`, or a test the keep list names.
 Before marking work complete:
 
 - [ ] Every new function/method has a test

@@ -79,10 +79,20 @@ Skip any step = lying, not verifying
 ❌ "Should pass now" / "Looks correct"
 ```
 
-**Regression tests (TDD Red-Green):**
+**Regression tests (TDD Red-Green) — when the plan or design says
+`Testing: yes`:**
 ```
 ✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
 ❌ "I've written a regression test" (without red-green verification)
+```
+
+**When the decision is `Testing: no` (or a test is throwaway):**
+```
+✅ [Run the build/compile/typecheck command] [See: exit 0] "Build passes"
+✅ Throwaway test: watched fail → pass → evidence in the report/ledger →
+   file deleted when the task records
+❌ Claiming "tests cover it" for a throwaway test that is gone, without
+   the recorded evidence
 ```
 
 **Build:**

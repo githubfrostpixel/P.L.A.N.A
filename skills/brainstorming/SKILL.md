@@ -138,6 +138,14 @@ out as questions:
 - prior art: what they've seen elsewhere, loved or hated
 - current state: what exists now, what they've tried
 - the details they care about
+- testing. Three outcomes: they want tests, plain and simple
+  (`Testing: yes`); they don't (`Testing: no` — and then what verifies
+  the work instead: the build/compile command passing, lint clean, a
+  manual run); or they name specific tests ("add a test for: if A do
+  B") — `Testing: keep`, with each named test and the behavior it pins
+  written out verbatim. Extra tests beyond what they named are still
+  welcome during the build as throwaway verification, but only the
+  named ones remain when the work is done.
 
 **Make every question specific** to their project and what they've told
 you. Ask Socratically, the way a sharp colleague would: build each
@@ -236,6 +244,16 @@ from without going back to your human partner. Cover:
 - constraints
 - approaches (above)
 - the parts of the how they decided, as they decided them
+- the testing decision, stated as a line the plan can carry verbatim:
+  `Testing: yes` when test cases get written and stay as deliverables;
+  `Testing: keep <named tests>` when they named specific tests — list
+  each one and the behavior it pins, and note that anything else the
+  build produces as a test is throwaway and removed when its task
+  completes; `Testing: no` when no tests remain, what verifies the work
+  instead (the build/compile command, lint, a manual check), and that
+  throwaway tests used during the build are removed after their task.
+  If they opted out of the questions, decide this yourself, default to
+  no, and mark it as your call.
 - what's left to the builder
 
 For a small change, the short design covers the same points in a line
