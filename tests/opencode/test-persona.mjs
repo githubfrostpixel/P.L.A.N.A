@@ -34,7 +34,7 @@ fs.readFileSync = function (...args) {
 
 const mod = await import(pathToFileURL(pluginPath).href);
 
-const plugin = await mod.SuperpowersPlugin({ client: {}, directory: '.' });
+const plugin = await mod.PlanaPlugin({ client: {}, directory: '.' });
 const transform = plugin['experimental.chat.messages.transform'];
 
 const firstOutput = makeOutput(`${scenario} persona first step`);

@@ -95,10 +95,10 @@ PLAN
     dir_a="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" plan-a.md)"
     dir_b="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" plan-b.md)"
 
-    if [[ "$dir_a" == "$repo/.superpowers/sdd/plan-a" ]]; then
-        pass "prints <repo-root>/.superpowers/sdd/<plan-basename>"
+    if [[ "$dir_a" == "$repo/.plana/sdd/plan-a" ]]; then
+        pass "prints <repo-root>/.plana/sdd/<plan-basename>"
     else
-        fail "prints <repo-root>/.superpowers/sdd/<plan-basename>"
+        fail "prints <repo-root>/.plana/sdd/<plan-basename>"
         echo "    got: $dir_a"
     fi
 
@@ -117,10 +117,10 @@ PLAN
         echo "    b: $dir_b"
     fi
 
-    if [[ -f "$repo/.superpowers/sdd/.gitignore" && "$(cat "$repo/.superpowers/sdd/.gitignore")" == "*" ]]; then
-        pass "self-ignoring .gitignore created at .superpowers/sdd/ with '*'"
+    if [[ -f "$repo/.plana/sdd/.gitignore" && "$(cat "$repo/.plana/sdd/.gitignore")" == "*" ]]; then
+        pass "self-ignoring .gitignore created at .plana/sdd/ with '*'"
     else
-        fail "self-ignoring .gitignore created at .superpowers/sdd/ with '*'"
+        fail "self-ignoring .gitignore created at .plana/sdd/ with '*'"
     fi
 
     printf 'x\n' > "$dir_a/artifact.md"
@@ -128,7 +128,7 @@ PLAN
     status="$(cd "$repo" && git status --porcelain)"
     # plan-a.md/plan-b.md are intentionally untracked fixture files; only the
     # workspace must be invisible.
-    if [[ "$status" != *".superpowers"* ]]; then
+    if [[ "$status" != *".plana"* ]]; then
         pass "workspace invisible to git status"
     else
         fail "workspace invisible to git status"
@@ -138,7 +138,7 @@ PLAN
     ( cd "$repo" && git add -A )
     local staged
     staged="$(cd "$repo" && git diff --cached --name-only)"
-    if [[ "$staged" != *".superpowers"* ]]; then
+    if [[ "$staged" != *".plana"* ]]; then
         pass "git add -A does not stage the workspace"
     else
         fail "git add -A does not stage the workspace"
@@ -149,7 +149,7 @@ PLAN
     local brief_out brief_path
     brief_out="$(cd "$repo" && "$SDD_SCRIPTS/task-brief" plan-a.md 1)"
     brief_path="$(printf '%s\n' "$brief_out" | sed -n 's/^wrote \(.*\): [0-9][0-9]* lines$/\1/p')"
-    if [[ "$brief_path" == "$repo/.superpowers/sdd/plan-a/task-1-brief.md" ]]; then
+    if [[ "$brief_path" == "$repo/.plana/sdd/plan-a/task-1-brief.md" ]]; then
         pass "task-brief writes its brief under the plan's workspace"
     else
         fail "task-brief writes its brief under the plan's workspace"
@@ -424,7 +424,7 @@ PLAN
     cat > "$repo/plan-preamble.md" <<'PLAN'
 # Widget Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use P.L.A.N.A:subagent-driven-development (recommended) or P.L.A.N.A:executing-plans to implement this plan task-by-task.
 > Continuation line of worker blockquote.
 
 **Goal:** Build widget
@@ -495,7 +495,7 @@ PLAN
     fi
 
     cat > "$repo/plan-only-worker-quote.md" <<'PLAN'
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development
+> **For agentic workers:** REQUIRED SUB-SKILL: Use P.L.A.N.A:subagent-driven-development
 
 ### Task 1: Starts clean
 
@@ -618,7 +618,7 @@ PLAN
     cat > "$repo/plan-fences-final.md" <<'PLAN'
 # Fences Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development
+> **For agentic workers:** REQUIRED SUB-SKILL: Use P.L.A.N.A:subagent-driven-development
 
 **Goal:** Test fences and boundaries
 
@@ -733,7 +733,7 @@ PLAN
     fi
 
     # CRLF plan extracts cleanly without \r
-    printf '# CRLF Plan\r\n\r\n> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development\r\n\r\n**Goal:** CRLF test\r\n\r\n### Task 1: CRLF one\r\n\r\n```sh\r\necho one\r\n```\r\n\r\nCRLF-1\r\n\r\n### Task 2: CRLF two\r\n\r\nCRLF-2\r\n\r\n## Execution Handoff\r\n\r\nCRLF-HANDOFF\r\n' > "$repo/plan-crlf.md"
+    printf '# CRLF Plan\r\n\r\n> **For agentic workers:** REQUIRED SUB-SKILL: Use P.L.A.N.A:subagent-driven-development\r\n\r\n**Goal:** CRLF test\r\n\r\n### Task 1: CRLF one\r\n\r\n```sh\r\necho one\r\n```\r\n\r\nCRLF-1\r\n\r\n### Task 2: CRLF two\r\n\r\nCRLF-2\r\n\r\n## Execution Handoff\r\n\r\nCRLF-HANDOFF\r\n' > "$repo/plan-crlf.md"
     local crlf1="$TEST_ROOT/crlf-1.md" crlf2="$TEST_ROOT/crlf-2.md"
     rc=0
     (cd "$repo" && "$SDD_SCRIPTS/task-brief" plan-crlf.md 1 "$crlf1" >/dev/null 2>&1) || rc=$?
@@ -910,7 +910,7 @@ EOF
         echo "  [SKIP] task-brief umask permission check (filesystem does not track POSIX mode bits)"
     else
         local perm_out="$TEST_ROOT/umask-022-brief.md" perm_fb_out="$TEST_ROOT/umask-022-cached.md" perm_strict="$TEST_ROOT/umask-077-brief.md"
-        local perm_ws_brief="$repo/.superpowers/sdd/plan-a/task-1-brief.md"
+        local perm_ws_brief="$repo/.plana/sdd/plan-a/task-1-brief.md"
         rm -f "$perm_ws_brief"
         (umask 022 && cd "$repo" && "$SDD_SCRIPTS/task-brief" plan-a.md 1 "$perm_out" >/dev/null)
         (umask 022 && cd "$repo" && "$SDD_SCRIPTS/task-brief" plan-a.md 1 >/dev/null)
@@ -985,7 +985,7 @@ EOF
     rp_out="$(cd "$repo" && "$SDD_SCRIPTS/review-package" plan-a.md HEAD~1 HEAD)"
     rp_path="$(printf '%s\n' "$rp_out" | sed -n 's/^wrote \(.*\): [0-9].*$/\1/p')"
     case "$rp_path" in
-        "$repo/.superpowers/sdd/plan-a/review-"*.diff)
+        "$repo/.plana/sdd/plan-a/review-"*.diff)
             pass "review-package writes its diff under the plan's workspace" ;;
         *)
             fail "review-package writes its diff under the plan's workspace"
@@ -1042,7 +1042,7 @@ EOF
     wt_root="$(cd "$wt" && git rev-parse --show-toplevel)"
     wt_root="$(physical_path "$wt_root")"
     wt_dir="$(cd "$wt" && "$SDD_SCRIPTS/sdd-workspace" plan-a.md)"
-    if [[ "$wt_dir" == "$wt_root/.superpowers/sdd/plan-a" && "$wt_dir" != "$dir_a" ]]; then
+    if [[ "$wt_dir" == "$wt_root/.plana/sdd/plan-a" && "$wt_dir" != "$dir_a" ]]; then
         pass "linked worktree resolves its own distinct workspace"
     else
         fail "linked worktree resolves its own distinct workspace"
@@ -1053,7 +1053,7 @@ EOF
     printf 'y\n' > "$wt_dir/artifact.md"
     local wt_status
     wt_status="$(cd "$wt" && git status --porcelain)"
-    if [[ "$wt_status" != *".superpowers"* ]]; then
+    if [[ "$wt_status" != *".plana"* ]]; then
         pass "worktree workspace invisible to git status"
     else
         fail "worktree workspace invisible to git status"
@@ -1073,7 +1073,7 @@ EOF
     printf '# Main only\n\n## Task 1: Main only\n\nMain only.\n' > "$repo/main-only.md"
     local wt_abs_dir
     wt_abs_dir="$(cd "$wt" && "$SDD_SCRIPTS/sdd-workspace" "$repo/main-only.md")" || true
-    if [[ "$wt_abs_dir" == "$wt_root/.superpowers/sdd/main-only" ]]; then
+    if [[ "$wt_abs_dir" == "$wt_root/.plana/sdd/main-only" ]]; then
         pass "a plan in another worktree still resolves to the current worktree's workspace"
     else
         fail "a plan in another worktree still resolves to the current worktree's workspace"
@@ -1083,7 +1083,7 @@ EOF
     # -C DIR runs as if started in DIR: workspace and git commands both.
     local c_dir
     c_dir="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" -C "$wt" plan-a.md)" || true
-    if [[ "$c_dir" == "$wt_root/.superpowers/sdd/plan-a" ]]; then
+    if [[ "$c_dir" == "$wt_root/.plana/sdd/plan-a" ]]; then
         pass "sdd-workspace -C DIR resolves DIR's workspace"
     else
         fail "sdd-workspace -C DIR resolves DIR's workspace"
@@ -1094,7 +1094,7 @@ EOF
     # skill's directory: the relative script path must survive the -C cd.
     local c_brief
     c_brief="$(cd "$SDD_SCRIPTS/.." && bash scripts/task-brief -C "$wt" plan-a.md 1)" || true
-    if [[ "$c_brief" == "wrote $wt_root/.superpowers/sdd/plan-a/task-1-brief.md: "* ]]; then
+    if [[ "$c_brief" == "wrote $wt_root/.plana/sdd/plan-a/task-1-brief.md: "* ]]; then
         pass "task-brief -C DIR writes the brief into DIR's workspace"
     else
         fail "task-brief -C DIR writes the brief into DIR's workspace"
@@ -1105,7 +1105,7 @@ EOF
     c_rp="$(cd "$SDD_SCRIPTS/.." && bash scripts/review-package -C "$wt" plan-a.md "$wt_base" HEAD)" || true
     c_rp_path="$(printf '%s\n' "$c_rp" | sed -n 's/^wrote \(.*\): [0-9].*$/\1/p')"
     case "$c_rp_path" in
-        "$wt_root/.superpowers/sdd/plan-a/review-"*.diff)
+        "$wt_root/.plana/sdd/plan-a/review-"*.diff)
             if grep -q 'wt-only.txt' "$c_rp_path"; then
                 pass "review-package -C DIR diffs DIR's HEAD into DIR's workspace"
             else
@@ -1136,7 +1136,7 @@ EOF
     mkdir -p "$nonrepo"
     local nr_msg="SDD scripts must run from inside the git working tree you're executing in, with at least one commit (current directory: $nonrepo). If this is a new project, run 'git init' and make a first commit, then rerun."
     local nr_before nr_cmd nr_err
-    nr_before="$(find "$wt_root/.superpowers" | sort)"
+    nr_before="$(find "$wt_root/.plana" | sort)"
     for nr_cmd in "sdd-workspace $wt/plan-a.md" "task-brief $wt/plan-a.md 1" "review-package $wt/plan-a.md $wt_base $wt_head"; do
         rc=0
         # shellcheck disable=SC2086 # nr_cmd is a fixed script name plus its arguments
@@ -1149,7 +1149,7 @@ EOF
             echo "    stderr: $nr_err"
         fi
     done
-    if [[ ! -e "$nonrepo/.superpowers" && "$(find "$wt_root/.superpowers" | sort)" == "$nr_before" ]]; then
+    if [[ ! -e "$nonrepo/.plana" && "$(find "$wt_root/.plana" | sort)" == "$nr_before" ]]; then
         pass "outside any repository, nothing is written to the cwd or the plan's repository"
     else
         fail "outside any repository, nothing is written to the cwd or the plan's repository"
@@ -1187,11 +1187,11 @@ EOF
         echo "    exit: $rc"
         echo "    stderr: $gf_err"
     fi
-    if [[ ! -e "$gf/.superpowers" ]]; then
+    if [[ ! -e "$gf/.plana" ]]; then
         pass "nothing is written outside a repository"
     else
         fail "nothing is written outside a repository"
-        find "$gf/.superpowers" | sed 's/^/    /'
+        find "$gf/.plana" | sed 's/^/    /'
     fi
 
     # A repository with no commit yet has no range to review, so
@@ -1199,7 +1199,7 @@ EOF
     git init -q -b main "$gf"
     rc=0
     gf_err="$(cd "$gf" && "$SDD_SCRIPTS/review-package" plan.md HEAD~1 HEAD 2>&1 >/dev/null)" || rc=$?
-    if [[ "$rc" -eq 2 && "$gf_err" == "$no_repo_msg"$'\n'"git said: fatal: "* && ! -e "$gf/.superpowers" ]]; then
+    if [[ "$rc" -eq 2 && "$gf_err" == "$no_repo_msg"$'\n'"git said: fatal: "* && ! -e "$gf/.plana" ]]; then
         pass "review-package in a repository with no commit exits 2 with the same message"
     else
         fail "review-package in a repository with no commit exits 2 with the same message"
@@ -1234,7 +1234,7 @@ EOF
     chmod -x "$stripped"/*
     local noexec_out noexec_rc=0
     noexec_out="$(cd "$repo" && bash "$stripped/task-brief" plan-b.md 1 2>&1)" || noexec_rc=$?
-    if [[ "$noexec_rc" -eq 0 && -f "$repo/.superpowers/sdd/plan-b/task-1-brief.md" ]]; then
+    if [[ "$noexec_rc" -eq 0 && -f "$repo/.plana/sdd/plan-b/task-1-brief.md" ]]; then
         pass "task-brief works with no exec bit on sdd-workspace"
     else
         fail "task-brief works with no exec bit on sdd-workspace"
@@ -1283,11 +1283,11 @@ PLAN
 
     # --- Legacy adoption: pre-existing workspace without a marker ---
     printf '# Foo\n\n## Task 1: Foo\n\nFoo.\n' > "$repo/foo.md"
-    mkdir -p "$repo/.superpowers/sdd/foo"
-    printf 'ledger\n' > "$repo/.superpowers/sdd/foo/progress.md"
+    mkdir -p "$repo/.plana/sdd/foo"
+    printf 'ledger\n' > "$repo/.plana/sdd/foo/progress.md"
     local dir_foo
     dir_foo="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" foo.md)"
-    if [[ "$dir_foo" == "$repo/.superpowers/sdd/foo" \
+    if [[ "$dir_foo" == "$repo/.plana/sdd/foo" \
         && -f "$dir_foo/progress.md" \
         && "$(cat "$dir_foo/plan-path" 2>/dev/null)" == "foo.md" ]]; then
         pass "legacy markerless workspace is adopted in place and marked"
@@ -1299,20 +1299,20 @@ PLAN
 
     # --- Ownership conflict: marker names a different plan ---
     printf '# Bar\n\n## Task 1: Bar\n\nBar.\n' > "$repo/bar.md"
-    mkdir -p "$repo/.superpowers/sdd/bar"
-    printf 'somewhere-else/bar.md\n' > "$repo/.superpowers/sdd/bar/plan-path"
-    printf 'other ledger\n' > "$repo/.superpowers/sdd/bar/progress.md"
+    mkdir -p "$repo/.plana/sdd/bar"
+    printf 'somewhere-else/bar.md\n' > "$repo/.plana/sdd/bar/plan-path"
+    printf 'other ledger\n' > "$repo/.plana/sdd/bar/progress.md"
     local dir_bar
     dir_bar="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" bar.md)"
-    if [[ "$dir_bar" == "$repo/.superpowers/sdd/bar-repo" \
+    if [[ "$dir_bar" == "$repo/.plana/sdd/bar-repo" \
         && "$(cat "$dir_bar/plan-path" 2>/dev/null)" == "bar.md" ]]; then
         pass "owned workspace disambiguates with parent-dir suffix"
     else
         fail "owned workspace disambiguates with parent-dir suffix"
         echo "    got: $dir_bar"
     fi
-    if [[ "$(cat "$repo/.superpowers/sdd/bar/plan-path")" == "somewhere-else/bar.md" \
-        && "$(cat "$repo/.superpowers/sdd/bar/progress.md")" == "other ledger" ]]; then
+    if [[ "$(cat "$repo/.plana/sdd/bar/plan-path")" == "somewhere-else/bar.md" \
+        && "$(cat "$repo/.plana/sdd/bar/progress.md")" == "other ledger" ]]; then
         pass "conflicting plan leaves the original workspace untouched"
     else
         fail "conflicting plan leaves the original workspace untouched"
@@ -1320,12 +1320,12 @@ PLAN
 
     # --- Counter fallback: parent-suffixed workspace is owned too ---
     printf '# Baz\n\n## Task 1: Baz\n\nBaz.\n' > "$repo/baz.md"
-    mkdir -p "$repo/.superpowers/sdd/baz" "$repo/.superpowers/sdd/baz-repo"
-    printf 'one/baz.md\n' > "$repo/.superpowers/sdd/baz/plan-path"
-    printf 'two/baz.md\n' > "$repo/.superpowers/sdd/baz-repo/plan-path"
+    mkdir -p "$repo/.plana/sdd/baz" "$repo/.plana/sdd/baz-repo"
+    printf 'one/baz.md\n' > "$repo/.plana/sdd/baz/plan-path"
+    printf 'two/baz.md\n' > "$repo/.plana/sdd/baz-repo/plan-path"
     local dir_baz
     dir_baz="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" baz.md)"
-    if [[ "$dir_baz" == "$repo/.superpowers/sdd/baz-repo-2" \
+    if [[ "$dir_baz" == "$repo/.plana/sdd/baz-repo-2" \
         && "$(cat "$dir_baz/plan-path" 2>/dev/null)" == "baz.md" ]]; then
         pass "double conflict falls back to a counter suffix"
     else
@@ -1355,7 +1355,7 @@ PLAN
     local outside_abs dir_out
     outside_abs="$(cd "$TEST_ROOT/outside" && pwd -P)/remote-plan.md"
     dir_out="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" "$TEST_ROOT/outside/remote-plan.md")"
-    if [[ "$dir_out" == "$repo/.superpowers/sdd/remote-plan" \
+    if [[ "$dir_out" == "$repo/.plana/sdd/remote-plan" \
         && "$(cat "$dir_out/plan-path" 2>/dev/null)" == "$outside_abs" ]]; then
         pass "out-of-repo plan gets a basename slug and an absolute-path marker"
     else
@@ -1364,30 +1364,30 @@ PLAN
         echo "    marker: $(cat "$dir_out/plan-path" 2>/dev/null)"
     fi
 
-    # --- A repo's own committed .superpowers/sdd/.gitignore is left alone ---
+    # --- A repo's own committed .plana/sdd/.gitignore is left alone ---
     git init -q -b main "$TEST_ROOT/own-ignore"
     local own own_ignore
     own="$(cd "$TEST_ROOT/own-ignore" && git rev-parse --show-toplevel)"
     own_ignore=$'*\n!.gitignore\n!*/\n!*/progress.md'
-    mkdir -p "$own/.superpowers/sdd"
-    printf '%s\n' "$own_ignore" > "$own/.superpowers/sdd/.gitignore"
+    mkdir -p "$own/.plana/sdd"
+    printf '%s\n' "$own_ignore" > "$own/.plana/sdd/.gitignore"
     printf '# Plan\n\n## Task 1: One\n\nOne.\n' > "$own/plan.md"
     (cd "$own" && git add -A && git -c user.name=t -c user.email=t@t commit -qm init)
     (cd "$own" && "$SDD_SCRIPTS/sdd-workspace" plan.md >/dev/null)
-    if [[ "$(cat "$own/.superpowers/sdd/.gitignore")" == "$own_ignore" \
-        && -z "$(cd "$own" && git status --porcelain -- .superpowers/sdd/.gitignore)" ]]; then
-        pass "an existing .superpowers/sdd/.gitignore is not overwritten"
+    if [[ "$(cat "$own/.plana/sdd/.gitignore")" == "$own_ignore" \
+        && -z "$(cd "$own" && git status --porcelain -- .plana/sdd/.gitignore)" ]]; then
+        pass "an existing .plana/sdd/.gitignore is not overwritten"
     else
-        fail "an existing .superpowers/sdd/.gitignore is not overwritten"
-        echo "    now: $(cat "$own/.superpowers/sdd/.gitignore")"
+        fail "an existing .plana/sdd/.gitignore is not overwritten"
+        echo "    now: $(cat "$own/.plana/sdd/.gitignore")"
     fi
 
-    # --- Blocked .superpowers regular file fails fast (#2619) ---
+    # --- Blocked .plana regular file fails fast (#2619) ---
     local blocked="$TEST_ROOT/blocked-base"
     git init -q -b main "$blocked"
     printf '# Plan\n\n## Task 1: One\n\nOne.\n' > "$blocked/plan.md"
     (cd "$blocked" && git add plan.md && git "${git_id[@]}" commit -qm init)
-    printf 'not a dir\n' > "$blocked/.superpowers"
+    printf 'not a dir\n' > "$blocked/.plana"
     local blocked_start=$SECONDS blocked_elapsed
     rc=0
     if command -v perl >/dev/null 2>&1; then
@@ -1397,9 +1397,9 @@ PLAN
     fi
     blocked_elapsed=$((SECONDS - blocked_start))
     if [[ "$rc" -eq 2 && "$blocked_elapsed" -lt 2 ]]; then
-        pass "blocked .superpowers regular file fails fast with exit 2 (${blocked_elapsed}s)"
+        pass "blocked .plana regular file fails fast with exit 2 (${blocked_elapsed}s)"
     else
-        fail "blocked .superpowers regular file fails fast with exit 2"
+        fail "blocked .plana regular file fails fast with exit 2"
         echo "    rc: $rc, elapsed: ${blocked_elapsed}s"
     fi
 
@@ -1418,7 +1418,7 @@ PLAN
     local round i p conc_rc=0 conc_ok=1
     local uniq_a="" uniq_b="" uniq_same="" fail_round=0
     for round in $(seq 1 5); do
-        rm -rf "$conc/.superpowers" "$conc_out"
+        rm -rf "$conc/.plana" "$conc_out"
         mkdir -p "$conc_out"
         local pids=()
         for i in $(seq 1 20); do
@@ -1443,7 +1443,7 @@ PLAN
             || "$(cat "$uniq_a/plan-path" 2>/dev/null)" != "docs/a/plan.md" \
             || "$(cat "$uniq_b/plan-path" 2>/dev/null)" != "docs/b/plan.md" \
             || "$(cat "$uniq_same/plan-path" 2>/dev/null)" != "docs/same/unique.md" \
-            || -e "$conc/.superpowers/sdd/.lock" ]]; then
+            || -e "$conc/.plana/sdd/.lock" ]]; then
             conc_ok=0
             fail_round=$round
             break
@@ -1463,7 +1463,7 @@ PLAN
     printf '# Stale\n\n## Task 1: Stale\n\nStale.\n' > "$conc/stale.md"
     local stale_dir="" after_backup_dir=""
     stale_dir="$(cd "$conc" && "$SDD_SCRIPTS/sdd-workspace" stale.md)"
-    cp -R "$stale_dir" "$conc/.superpowers/sdd/a-backup"
+    cp -R "$stale_dir" "$conc/.plana/sdd/a-backup"
     after_backup_dir="$(cd "$conc" && "$SDD_SCRIPTS/sdd-workspace" stale.md)"
     if [[ "$after_backup_dir" == "$stale_dir" ]]; then
         pass "canonical candidate workspace wins over alphabetically earlier backup copy"
@@ -1474,12 +1474,12 @@ PLAN
 
     # Leftover stale .plan-path.999999 staging file inside an unclaimed candidate does not block claiming
     printf '# Staged\n\n## Task 1: Staged\n\nStaged.\n' > "$conc/staged.md"
-    mkdir -p "$conc/.superpowers/sdd/staged"
-    printf 'aborted/staged.md\n' > "$conc/.superpowers/sdd/staged/.plan-path.999999"
+    mkdir -p "$conc/.plana/sdd/staged"
+    printf 'aborted/staged.md\n' > "$conc/.plana/sdd/staged/.plan-path.999999"
     local staged_claim_rc=0 staged_claim_dir=""
     staged_claim_dir="$(cd "$conc" && "$SDD_SCRIPTS/sdd-workspace" staged.md 2>/dev/null)" || staged_claim_rc=$?
     if [[ "$staged_claim_rc" -eq 0 \
-        && "$staged_claim_dir" == "$conc/.superpowers/sdd/staged" \
+        && "$staged_claim_dir" == "$conc/.plana/sdd/staged" \
         && "$(cat "$staged_claim_dir/plan-path" 2>/dev/null)" == "staged.md" ]]; then
         pass "leftover stale .plan-path.<pid> staging file does not block claiming candidate"
     else
@@ -1489,7 +1489,7 @@ PLAN
 
     # Counter bound: disambiguation stops at 100 and exits 2
     printf '# Cap\n\n## Task 1: Cap\n\nCap.\n' > "$conc/cap.md"
-    local cap_base="$conc/.superpowers/sdd" cap_n
+    local cap_base="$conc/.plana/sdd" cap_n
     mkdir -p "$cap_base/cap" "$cap_base/cap-concurrent"
     printf 'other/cap.md\n' > "$cap_base/cap/plan-path"
     printf 'other-0/cap.md\n' > "$cap_base/cap-concurrent/plan-path"
@@ -1613,7 +1613,7 @@ PLAN
     hidden_tb_out="$(cd "$repo" && "$SDD_SCRIPTS/task-brief" .plan.md 1 2>/dev/null)" || hidden_tb_rc=$?
     local hidden_tb_exp_rc=0
     (cd "$repo" && "$SDD_SCRIPTS/task-brief" .plan.md 1 "$hidden_tb_exp" >/dev/null 2>&1) || hidden_tb_exp_rc=$?
-    if [[ "$hidden_dir" == "$repo/.superpowers/sdd/.plan" \
+    if [[ "$hidden_dir" == "$repo/.plana/sdd/.plan" \
         && "$rc" -eq 0 && "$hidden_after" == "$hidden_dir" \
         && "$hidden_tb_rc" -eq 0 && "$hidden_tb_out" == "wrote $hidden_dir/task-1-brief.md: "* \
         && "$hidden_tb_exp_rc" -eq 0 ]] \
@@ -1644,16 +1644,16 @@ PLAN
     gi_slug_dir="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" .gitignore.md 2>/dev/null)" || gi_slug_rc=$?
     lock_slug_dir="$(cd "$repo" && "$SDD_SCRIPTS/sdd-workspace" .lock.md 2>/dev/null)" || lock_slug_rc=$?
     if [[ "$gi_slug_rc" -eq 0 \
-        && "$gi_slug_dir" == "$repo/.superpowers/sdd/.gitignore-repo" \
+        && "$gi_slug_dir" == "$repo/.plana/sdd/.gitignore-repo" \
         && "$(cat "$gi_slug_dir/plan-path" 2>/dev/null)" == ".gitignore.md" \
-        && -f "$repo/.superpowers/sdd/.gitignore" \
-        && "$(cat "$repo/.superpowers/sdd/.gitignore")" == "*" \
+        && -f "$repo/.plana/sdd/.gitignore" \
+        && "$(cat "$repo/.plana/sdd/.gitignore")" == "*" \
         && "$lock_slug_rc" -eq 0 \
-        && "$lock_slug_dir" == "$repo/.superpowers/sdd/.lock" ]]; then
-        pass "plan named .gitignore.md skips .superpowers/sdd/.gitignore and disambiguates cleanly"
+        && "$lock_slug_dir" == "$repo/.plana/sdd/.lock" ]]; then
+        pass "plan named .gitignore.md skips .plana/sdd/.gitignore and disambiguates cleanly"
     else
-        fail "plan named .gitignore.md skips .superpowers/sdd/.gitignore and disambiguates cleanly"
-        echo "    gi_rc: $gi_slug_rc ($gi_slug_dir), lock_rc: $lock_slug_rc ($lock_slug_dir), gitignore: $(cat "$repo/.superpowers/sdd/.gitignore" 2>/dev/null)"
+        fail "plan named .gitignore.md skips .plana/sdd/.gitignore and disambiguates cleanly"
+        echo "    gi_rc: $gi_slug_rc ($gi_slug_dir), lock_rc: $lock_slug_rc ($lock_slug_dir), gitignore: $(cat "$repo/.plana/sdd/.gitignore" 2>/dev/null)"
     fi
 
     # --- review-package rejects non-commit objects (#2620) and includes commit bodies (#2298) ---

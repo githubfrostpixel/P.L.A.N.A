@@ -1,5 +1,5 @@
 {
-  "name": "superpowers",
+  "name": "plana",
   "version": "7.1.0",
   "description": "An agentic skills framework & software development methodology that works: planning, TDD, debugging, and collaboration workflows.",
   "author": {
@@ -23,9 +23,9 @@
   "skills": "./skills/",
   "hooks": {},
   "interface": {
-    "displayName": "Superpowers",
+    "displayName": "P.L.A.N.A",
     "shortDescription": "Planning, TDD, and debugging",
-    "longDescription": "Use Superpowers to guide agent work through brainstorming, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and finish-the-branch workflows.",
+    "longDescription": "Use P.L.A.N.A to guide agent work through brainstorming, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and finish-the-branch workflows.",
     "developerName": "Jesse Vincent",
     "category": "Developer Tools",
     "capabilities": [
@@ -42,7 +42,7 @@
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "termsOfServiceURL": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
     "brandColor": "#F59E0B",
-    "composerIcon": "./assets/superpowers-small.svg",
+    "composerIcon": "./assets/plana-small.svg",
     "logo": "./assets/app-icon.png",
     "screenshots": []
   }

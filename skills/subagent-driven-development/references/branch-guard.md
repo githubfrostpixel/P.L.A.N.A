@@ -1,15 +1,15 @@
 # The Branch Guard
 
-Part of superpowers:subagent-driven-development. Follow it in Setup,
+Part of P.L.A.N.A:subagent-driven-development. Follow it in Setup,
 before you dispatch Task 1: this workflow commits nothing — implementers
 leave every change in the working tree, and commits happen only via
-superpowers:categorize-changes when your human partner picks the
+P.L.A.N.A:categorize-changes when your human partner picks the
 categories.
 
 **Never on main without a word.** Run `git branch --show-current`. If it
 prints `main` or `master`, check whether your human partner consented to
 working on main. If they did not, create a branch for this plan before
-touching any file (a worktree via superpowers:using-git-worktrees, or
+touching any file (a worktree via P.L.A.N.A:using-git-worktrees, or
 `git switch -c <plan-file-basename>`), and say so in your final message.
 "Execute the plan", "implement it" and "go ahead" are requests to do the
 work, not consent to put it on main. Branching is the only git state

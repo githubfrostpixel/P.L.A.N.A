@@ -174,7 +174,7 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Use the `superpowers:test-driven-development` skill for writing proper failing tests
+   - Use the `P.L.A.N.A:test-driven-development` skill for writing proper failing tests
    - When the project's design says `Testing: NONE`, the reproduction is
      the means the design named instead: demonstrate the failure with the
      build/compile command or a manual run, and verify the fix the same
@@ -192,7 +192,7 @@ You MUST complete each phase before proceeding to the next.
    - Test passes now?
    - No other tests broken?
    - Issue actually resolved?
-   - Use the `superpowers:verification-before-completion` skill before claiming success
+   - Use the `P.L.A.N.A:verification-before-completion` skill before claiming success
 
 4. **If Fix Doesn't Work**
    - STOP

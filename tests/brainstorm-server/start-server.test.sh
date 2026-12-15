@@ -82,7 +82,7 @@ else
        "expected exact --brainstorm-server-id=<safe id> argv line, got: $captured"
 fi
 
-server_id_file=$(find "$TEST_DIR/project/.superpowers/brainstorm" -name server-instance-id -print 2>/dev/null | head -1)
+server_id_file=$(find "$TEST_DIR/project/.plana/brainstorm" -name server-instance-id -print 2>/dev/null | head -1)
 server_id_value=""
 if [[ -n "$server_id_file" ]]; then
   server_id_value="$(tr -d '\r\n' < "$server_id_file")"
@@ -147,11 +147,11 @@ for relative_dir in "." "new project dir"; do
   brainstorm_dir=$(echo "$captured" | grep "CAPTURED_BRAINSTORM_DIR=" | head -1 | sed 's/CAPTURED_BRAINSTORM_DIR=//')
 
   case "$brainstorm_dir" in
-    "$expected_root/.superpowers/brainstorm/"*)
+    "$expected_root/.plana/brainstorm/"*)
       pass "--project-dir '$relative_dir' gives the server an absolute session dir under the caller's cwd" ;;
     *)
       fail "--project-dir '$relative_dir' gives the server an absolute session dir under the caller's cwd" \
-           "expected prefix '$expected_root/.superpowers/brainstorm/', got: $captured" ;;
+           "expected prefix '$expected_root/.plana/brainstorm/', got: $captured" ;;
   esac
 
   if [[ -n "$brainstorm_dir" && -f "$brainstorm_dir/state/server.pid" ]]; then
@@ -194,7 +194,7 @@ done
 check_missing_value "--project-dir followed by --open fails fast with JSON error" "--project-dir" --project-dir --open
 check_missing_value "--project-dir with empty string fails fast with JSON error" "--project-dir" --project-dir ""
 
-rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.superpowers
+rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.plana
 rc=0
 captured=$(CODEX_CI="" CURSOR_AGENT=1 CURSOR_EXTENSION_HOST_ROLE="" CURSOR_PLUGIN_ROOT="" MSYSTEM="" \
   PATH="$TEST_DIR/nonwin-bin:$PATH" run_bounded bash "$START_SCRIPT" --project-dir "$TEST_DIR/project" 2>&1) || rc=$?
@@ -204,7 +204,7 @@ else
   fail "auto-foregrounds when CURSOR_AGENT is set on non-Windows uname" "expected rc=0 and FOREGROUND_MODE=true, got rc=$rc output: $captured"
 fi
 
-rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.superpowers
+rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.plana
 rc=0
 captured=$(CODEX_CI="" CURSOR_AGENT="" CURSOR_EXTENSION_HOST_ROLE=agent-exec CURSOR_PLUGIN_ROOT="" MSYSTEM="" OSTYPE=linux-gnu \
   PATH="$TEST_DIR/nonwin-bin:$PATH" run_bounded bash "$START_SCRIPT" --project-dir "$TEST_DIR/project" 2>&1) || rc=$?
@@ -220,7 +220,7 @@ echo '{"type":"server-started","port":12345}'
 EOF
 chmod +x "$TEST_DIR/nonwin-bin/node"
 
-rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.superpowers
+rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.plana
 rc=0
 captured=$(CODEX_CI="" CURSOR_AGENT=1 CURSOR_EXTENSION_HOST_ROLE="" CURSOR_PLUGIN_ROOT="" MSYSTEM="" \
   PATH="$TEST_DIR/nonwin-bin:$PATH" run_bounded bash "$START_SCRIPT" --project-dir "$TEST_DIR/project" --background 2>&1) || rc=$?
@@ -230,7 +230,7 @@ else
   fail "--background overrides Cursor auto-foreground" "expected background branch, got rc=$rc output: $captured"
 fi
 
-rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.superpowers
+rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.plana
 rc=0
 captured=$(CODEX_CI="" CURSOR_AGENT="" CURSOR_EXTENSION_HOST_ROLE=user CURSOR_PLUGIN_ROOT="" MSYSTEM="" OSTYPE=linux-gnu \
   PATH="$TEST_DIR/nonwin-bin:$PATH" run_bounded bash "$START_SCRIPT" --project-dir "$TEST_DIR/project" 2>&1) || rc=$?
@@ -240,7 +240,7 @@ else
   fail "stays in background when CURSOR_EXTENSION_HOST_ROLE is not agent-exec" "expected background branch, got rc=$rc output: $captured"
 fi
 
-rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.superpowers
+rm -rf "$TEST_DIR/project"/* "$TEST_DIR/project"/.plana
 rc=0
 captured=$(CODEX_CI="" CURSOR_AGENT="" CURSOR_EXTENSION_HOST_ROLE="" CURSOR_PLUGIN_ROOT=/some/plugin MSYSTEM="" OSTYPE=linux-gnu \
   PATH="$TEST_DIR/nonwin-bin:$PATH" run_bounded bash "$START_SCRIPT" --project-dir "$TEST_DIR/project" 2>&1) || rc=$?

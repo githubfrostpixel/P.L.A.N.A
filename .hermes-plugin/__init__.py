@@ -2,7 +2,7 @@ import os
 import re
 from pathlib import Path
 
-BOOTSTRAP_MARKER = "superpowers:using-superpowers bootstrap for hermes"
+BOOTSTRAP_MARKER = "P.L.A.N.A:using-plana bootstrap for hermes"
 
 
 def _skills_dir() -> str:
@@ -23,10 +23,10 @@ def _skills_dir() -> str:
         os.path.realpath(os.path.join(here, "skills")),
     )
     for cand in candidates:
-        if os.path.isfile(os.path.join(cand, "using-superpowers", "SKILL.md")):
+        if os.path.isfile(os.path.join(cand, "using-plana", "SKILL.md")):
             return cand
     raise RuntimeError(
-        "superpowers plugin: cannot find the skills/ tree "
+        "P.L.A.N.A plugin: cannot find the skills/ tree "
         f"(looked at {candidates}). Reinstall with "
         "`hermes plugins install obra/superpowers`."
     )
@@ -58,13 +58,13 @@ def _frontmatter_value(content: str, key: str) -> str:
 
 def _build_bootstrap(skills_dir: str) -> str:
     with open(
-        os.path.join(skills_dir, "using-superpowers", "SKILL.md"),
+        os.path.join(skills_dir, "using-plana", "SKILL.md"),
         encoding="utf-8",
     ) as f:
         body = _strip_frontmatter(f.read())
 
     tools_path = os.path.join(
-        skills_dir, "using-superpowers", "references", "hermes-tools.md"
+        skills_dir, "using-plana", "references", "hermes-tools.md"
     )
     with open(tools_path, encoding="utf-8") as f:
         tool_mapping = f.read().strip()
@@ -72,19 +72,19 @@ def _build_bootstrap(skills_dir: str) -> str:
     return (
         f"<EXTREMELY_IMPORTANT>\n"
         f"{BOOTSTRAP_MARKER}\n\n"
-        f"You have superpowers.\n\n"
-        f"The using-superpowers skill content is included below and is already "
+        f"You have P.L.A.N.A.\n\n"
+        f"The using-plana skill content is included below and is already "
         f"loaded for this Hermes session. Follow it now. "
-        f"Do not try to load using-superpowers again.\n\n"
+        f"Do not try to load using-plana again.\n\n"
         f"{body}\n\n"
-        f"## Loading Superpowers Skills on Hermes\n\n"
-        f"Superpowers skills are registered with Hermes' native skill loader: "
-        f'invoke one with `skill_view("superpowers:skill-name")` '
-        f'(for example `skill_view("superpowers:brainstorming")`). '
+        f"## Loading P.L.A.N.A Skills on Hermes\n\n"
+        f"P.L.A.N.A skills are registered with Hermes' native skill loader: "
+        f'invoke one with `skill_view("P.L.A.N.A:skill-name")` '
+        f'(for example `skill_view("P.L.A.N.A:brainstorming")`). '
         f"If a namespaced lookup returns 'not found', read the skill file "
         f"directly instead:\n"
         f'`read_file("{skills_dir}/skill-name/SKILL.md")`\n\n'
-        f"The superpowers skills directory is: `{skills_dir}`\n\n"
+        f"The P.L.A.N.A skills directory is: `{skills_dir}`\n\n"
         f"{tool_mapping}\n"
         f"</EXTREMELY_IMPORTANT>"
     )

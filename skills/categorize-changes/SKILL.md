@@ -19,7 +19,7 @@ commit, and only then does anything get committed.
 - Work just finished — a plan executed, a task done, a fix verified — and
   the working tree is dirty.
 - Your human partner asks to sort, group, categorize, or commit the changes.
-- superpowers:finishing-a-development-branch needs commits before a merge
+- P.L.A.N.A:finishing-a-development-branch needs commits before a merge
   or push; if the tree is dirty, it sends you here first.
 
 **Not for:** mid-task staging for your own bookkeeping; changes you did not

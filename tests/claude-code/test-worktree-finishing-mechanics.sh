@@ -299,10 +299,10 @@ poetry_install_only_for_poetry_projects() {
 }
 
 # The two Step 2 checks in finishing-a-development-branch, by the line that
-# leads into each: untracked/modified files, then surviving .superpowers/
+# leads into each: untracked/modified files, then surviving .plana/
 # workspace and brainstorm directories.
 UNTRACKED_CHECK='If `GIT_DIR != GIT_COMMON`, list files that exist only in this worktree:'
-SUPERPOWERS_CHECK="Superpowers' own plan workspaces and persisted brainstorm sessions ignore"
+PLANA_CHECK="P.L.A.N.A' own plan workspaces and persisted brainstorm sessions ignore"
 # The section whose first bash fence is the plain `git worktree remove` block.
 CLEANUP_HEADING='## Step 6: Cleanup Workspace'
 
@@ -328,47 +328,47 @@ add_completed_run_ignored_files() {
         "$wt/.pytest_cache" \
         "$wt/.next" \
         "$wt/node_modules" \
-        "$wt/.superpowers/sdd" \
-        "$wt/.superpowers/brainstorm"
+        "$wt/.plana/sdd" \
+        "$wt/.plana/brainstorm"
     printf 'store\n' >"$wt/.DS_Store"
     printf 'cache\n' >"$wt/.pytest_cache/v"
     printf 'next\n' >"$wt/.next/cache"
     printf 'log\n' >"$wt/app.log"
     printf 'dependency\n' >"$wt/node_modules/x"
     printf 'SECRET=1\n' >"$wt/.env.local"
-    printf '*\n' >"$wt/.superpowers/sdd/.gitignore"
-    printf '52341\n' >"$wt/.superpowers/brainstorm/.last-port"
-    printf 'token\n' >"$wt/.superpowers/brainstorm/.last-token"
+    printf '*\n' >"$wt/.plana/sdd/.gitignore"
+    printf '52341\n' >"$wt/.plana/brainstorm/.last-port"
+    printf 'token\n' >"$wt/.plana/brainstorm/.last-token"
 }
 
 # #2207: Step 2 runs two raw checks with no prose filtering. On a completed run
 # full of ignored caches (.DS_Store, .pytest_cache, .next, *.log, node_modules,
-# .env.local) and Superpowers bookkeeping (.gitignore, .last-port, .last-token),
-# both fences print nothing. When untracked files or surviving .superpowers/sdd/*
-# or .superpowers/brainstorm/* directories exist, the two fences print them
-# directly — even under a root .gitignore for .superpowers/ and
+# .env.local) and P.L.A.N.A bookkeeping (.gitignore, .last-port, .last-token),
+# both fences print nothing. When untracked files or surviving .plana/sdd/*
+# or .plana/brainstorm/* directories exist, the two fences print them
+# directly — even under a root .gitignore for .plana/ and
 # status.showUntrackedFiles=no.
-step2_checks_untracked_and_superpowers_dirs() {
-    local untracked superpowers repo wt out_u out_sp ignores
+step2_checks_untracked_and_P.L.A.N.A_dirs() {
+    local untracked P.L.A.N.A repo wt out_u out_sp ignores
     untracked="$(skill_fence "$FINISHING_SKILL" "$UNTRACKED_CHECK")"
-    superpowers="$(skill_fence "$FINISHING_SKILL" "$SUPERPOWERS_CHECK")"
+    P.L.A.N.A="$(skill_fence "$FINISHING_SKILL" "$PLANA_CHECK")"
     if [[ -z "$untracked" ]]; then
         fail "no bash fence after \"$UNTRACKED_CHECK\""
         return
     fi
-    if [[ -z "$superpowers" ]]; then
-        fail "no bash fence after \"$SUPERPOWERS_CHECK\""
+    if [[ -z "$P.L.A.N.A" ]]; then
+        fail "no bash fence after \"$PLANA_CHECK\""
         return
     fi
 
-    ignores=$'.DS_Store\n.pytest_cache/\n.next/\n*.log\nnode_modules/\n.env.local\n.superpowers/\n.worktrees/\n'
+    ignores=$'.DS_Store\n.pytest_cache/\n.next/\n*.log\nnode_modules/\n.env.local\n.plana/\n.worktrees/\n'
 
     repo="$CASE_DIR/completed-run"
     finishing_fixture "$repo" "$ignores"
     wt="$repo/.worktrees/feat"
     add_completed_run_ignored_files "$wt"
     out_u="$(cd "$wt" && bash -c "$untracked")"
-    out_sp="$(cd "$wt" && bash -c "$superpowers")"
+    out_sp="$(cd "$wt" && bash -c "$P.L.A.N.A")"
     if [[ -z "$out_u" && -z "$out_sp" ]]; then
         pass "completed SDD + brainstorm run with ignored caches: both Step 2 fences output nothing"
     else
@@ -384,12 +384,12 @@ step2_checks_untracked_and_superpowers_dirs() {
     add_completed_run_ignored_files "$wt"
     mkdir -p \
         "$wt/build" \
-        "$wt/.superpowers/sdd/plan-a" \
-        "$wt/.superpowers/brainstorm/1-2/content"
+        "$wt/.plana/sdd/plan-a" \
+        "$wt/.plana/brainstorm/1-2/content"
     printf 'notes\n' >"$wt/NOTES.md"
     printf 'output\n' >"$wt/build/out.txt"
-    printf '# SDD ledger\n' >"$wt/.superpowers/sdd/plan-a/progress.md"
-    printf '<p>mockup</p>\n' >"$wt/.superpowers/brainstorm/1-2/content/mockup.html"
+    printf '# SDD ledger\n' >"$wt/.plana/sdd/plan-a/progress.md"
+    printf '<p>mockup</p>\n' >"$wt/.plana/brainstorm/1-2/content/mockup.html"
 
     out_u="$(cd "$wt" && bash -c "$untracked")"
     if has_line "$out_u" "?? NOTES.md" &&
@@ -401,41 +401,41 @@ step2_checks_untracked_and_superpowers_dirs() {
         echo "    got: '$out_u'"
     fi
 
-    out_sp="$(cd "$wt" && bash -c "$superpowers")"
-    if has_line "$out_sp" ".superpowers/sdd/plan-a" &&
-        has_line "$out_sp" ".superpowers/brainstorm/1-2" &&
+    out_sp="$(cd "$wt" && bash -c "$P.L.A.N.A")"
+    if has_line "$out_sp" ".plana/sdd/plan-a" &&
+        has_line "$out_sp" ".plana/brainstorm/1-2" &&
         [[ "$out_sp" != *".gitignore"* && "$out_sp" != *".last-port"* && "$out_sp" != *".last-token"* ]] &&
         [[ "$(printf '%s\n' "$out_sp" | wc -l | tr -d ' ')" == "2" ]]; then
-        pass "second Step 2 fence prints .superpowers/sdd/plan-a and .superpowers/brainstorm/1-2 and no bookkeeping files"
+        pass "second Step 2 fence prints .plana/sdd/plan-a and .plana/brainstorm/1-2 and no bookkeeping files"
     else
-        fail "second Step 2 fence prints .superpowers/sdd/plan-a and .superpowers/brainstorm/1-2 and no bookkeeping files"
+        fail "second Step 2 fence prints .plana/sdd/plan-a and .plana/brainstorm/1-2 and no bookkeeping files"
         echo "    got: '$out_sp'"
     fi
 
     repo="$CASE_DIR/only-brainstorm-dir"
-    finishing_fixture "$repo" $'.superpowers/\n.worktrees/\n'
+    finishing_fixture "$repo" $'.plana/\n.worktrees/\n'
     wt="$repo/.worktrees/feat"
-    mkdir -p "$wt/.superpowers/brainstorm/1-2/content"
-    printf '<p>mockup</p>\n' >"$wt/.superpowers/brainstorm/1-2/content/mockup.html"
-    out_sp="$(cd "$wt" && bash -c "$superpowers")"
-    if [[ "$out_sp" == ".superpowers/brainstorm/1-2" ]]; then
-        pass "when .superpowers/sdd does not exist, second Step 2 fence still prints .superpowers/brainstorm/1-2"
+    mkdir -p "$wt/.plana/brainstorm/1-2/content"
+    printf '<p>mockup</p>\n' >"$wt/.plana/brainstorm/1-2/content/mockup.html"
+    out_sp="$(cd "$wt" && bash -c "$P.L.A.N.A")"
+    if [[ "$out_sp" == ".plana/brainstorm/1-2" ]]; then
+        pass "when .plana/sdd does not exist, second Step 2 fence still prints .plana/brainstorm/1-2"
     else
-        fail "when .superpowers/sdd does not exist, second Step 2 fence still prints .superpowers/brainstorm/1-2"
+        fail "when .plana/sdd does not exist, second Step 2 fence still prints .plana/brainstorm/1-2"
         echo "    got: '$out_sp'"
     fi
 }
 
 # #2207: once untracked files are committed, a surviving self-ignored
-# .superpowers/sdd/plan-a workspace is invisible to `git status --porcelain
+# .plana/sdd/plan-a workspace is invisible to `git status --porcelain
 # -uall`, and plain `git worktree remove` deletes it with exit 0 — which is why
 # Step 6 runs removal only when both Step 2 checks print nothing.
-removal_deletes_superpowers_without_gate() {
-    local untracked superpowers remove repo wt out_u out_sp out rc
+removal_deletes_P.L.A.N.A_without_gate() {
+    local untracked P.L.A.N.A remove repo wt out_u out_sp out rc
     untracked="$(skill_fence "$FINISHING_SKILL" "$UNTRACKED_CHECK")"
-    superpowers="$(skill_fence "$FINISHING_SKILL" "$SUPERPOWERS_CHECK")"
+    P.L.A.N.A="$(skill_fence "$FINISHING_SKILL" "$PLANA_CHECK")"
     remove="$(skill_fence "$FINISHING_SKILL" "$CLEANUP_HEADING")"
-    if [[ -z "$untracked" || -z "$superpowers" || -z "$remove" ]]; then
+    if [[ -z "$untracked" || -z "$P.L.A.N.A" || -z "$remove" ]]; then
         fail "missing Step 2 or Step 6 bash fence in finishing-a-development-branch"
         return
     fi
@@ -443,16 +443,16 @@ removal_deletes_superpowers_without_gate() {
     repo="$CASE_DIR/repo"
     finishing_fixture "$repo" $'.worktrees/\n'
     wt="$repo/.worktrees/feat"
-    mkdir -p "$wt/.superpowers/sdd/plan-a"
-    printf '*\n' >"$wt/.superpowers/sdd/.gitignore"
-    printf '# SDD ledger\n' >"$wt/.superpowers/sdd/plan-a/progress.md"
+    mkdir -p "$wt/.plana/sdd/plan-a"
+    printf '*\n' >"$wt/.plana/sdd/.gitignore"
+    printf '# SDD ledger\n' >"$wt/.plana/sdd/plan-a/progress.md"
     printf 'notes\n' >"$wt/NOTES.md"
     git -C "$wt" add NOTES.md
     fixture_commit "$wt" "add notes"
 
     out_u="$(cd "$wt" && bash -c "$untracked")"
-    out_sp="$(cd "$wt" && bash -c "$superpowers")"
-    if [[ -z "$out_u" && "$out_sp" == ".superpowers/sdd/plan-a" ]]; then
+    out_sp="$(cd "$wt" && bash -c "$P.L.A.N.A")"
+    if [[ -z "$out_u" && "$out_sp" == ".plana/sdd/plan-a" ]]; then
         pass "git status omits the self-ignored plan workspace, and the second Step 2 check catches it"
     else
         fail "git status omits the self-ignored plan workspace, and the second Step 2 check catches it"
@@ -461,10 +461,10 @@ removal_deletes_superpowers_without_gate() {
 
     rc=0
     out="$(cd "$repo" && WORKTREE_PATH="$wt" bash -e -c "$remove" 2>&1)" || rc=$?
-    if [[ "$rc" -eq 0 && -z "$out" && ! -e "$wt/.superpowers/sdd/plan-a/progress.md" ]]; then
-        pass "plain git worktree remove exits 0 and deletes .superpowers/ without refusing"
+    if [[ "$rc" -eq 0 && -z "$out" && ! -e "$wt/.plana/sdd/plan-a/progress.md" ]]; then
+        pass "plain git worktree remove exits 0 and deletes .plana/ without refusing"
     else
-        fail "plain git worktree remove exits 0 and deletes .superpowers/ without refusing (exit $rc)"
+        fail "plain git worktree remove exits 0 and deletes .plana/ without refusing (exit $rc)"
         echo "    got: $out"
     fi
 }
@@ -500,8 +500,8 @@ run_case ignore_check_uses_selected_dir
 run_case base_check_states
 run_case creation_snippet_keeps_path_under_zsh
 run_case poetry_install_only_for_poetry_projects
-run_case step2_checks_untracked_and_superpowers_dirs
-run_case removal_deletes_superpowers_without_gate
+run_case step2_checks_untracked_and_P.L.A.N.A_dirs
+run_case removal_deletes_P.L.A.N.A_without_gate
 run_case removal_refuses_untracked
 
 echo ""

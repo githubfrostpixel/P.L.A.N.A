@@ -1,14 +1,14 @@
-# Releasing Superpowers
+# Releasing P.L.A.N.A
 
-This is the release process for Superpowers. Releases go through two PRs: the release notes and version bump land on `dev`, then a release PR merges `dev` into `main`. After that come the tag, the GitHub release, the marketplace bump, and the Codex package.
+This is the release process for P.L.A.N.A. Releases go through two PRs: the release notes and version bump land on `dev`, then a release PR merges `dev` into `main`. After that come the tag, the GitHub release, the marketplace bump, and the Codex package.
 
 ## Versioning
 
-Superpowers uses semver, `MAJOR.MINOR.PATCH`, and tags look like `vX.Y.Z`.
+P.L.A.N.A uses semver, `MAJOR.MINOR.PATCH`, and tags look like `vX.Y.Z`.
 
-- **Patch:** fixes and skill tuning that doesn't change how you use Superpowers.
+- **Patch:** fixes and skill tuning that doesn't change how you use P.L.A.N.A.
 - **Minor:** new skills, new harness support, or new behavior.
-- **Major:** a rebuilt core skill or a change that breaks how people use Superpowers. v7.0.0 rebuilt brainstorming.
+- **Major:** a rebuilt core skill or a change that breaks how people use P.L.A.N.A. v7.0.0 rebuilt brainstorming.
 
 ## Before you start
 
@@ -37,7 +37,7 @@ Edit `RELEASE-NOTES.md` directly. Don't draft the notes in a separate doc or art
 ### Voice
 
 - **Active voice.** "We rebuilt brainstorming from scratch," not "Brainstorming was rebuilt."
-- **Say what's better.** Lead with what the new version does well, not what the old one did badly. When a change brings Superpowers back to what it was always for, say so. For v7.0.0, the lead said brainstorming does "a much better job of what it was always for: helping you work out what you actually want and put it into words."
+- **Say what's better.** Lead with what the new version does well, not what the old one did badly. When a change brings P.L.A.N.A back to what it was always for, say so. For v7.0.0, the lead said brainstorming does "a much better job of what it was always for: helping you work out what you actually want and put it into words."
 - **Plain, concrete words.** Prefer "works better" to inflated phrasing. Read `elements-of-style:writing-clearly-and-concisely` before drafting.
 - **Write for users, not maintainers.** Describe what changed in their sessions, not the internals.
 
@@ -106,9 +106,9 @@ Jesse or Drew (@arittr) squash-merges it.
    gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <notes-section-file>
    ```
 
-4. **Bump the marketplace.** In [obra/superpowers-marketplace](https://github.com/obra/superpowers-marketplace), set the superpowers entry's `version` in `.claude-plugin/marketplace.json` to `X.Y.Z`. Commit it directly to `main` as `Update superpowers to vX.Y.Z` and push. There's no local checkout, so clone it to a temp directory. This step gets forgotten: the marketplace sat at 6.3.0 through two releases.
+4. **Bump the marketplace.** In [obra/superpowers-marketplace](https://github.com/obra/superpowers-marketplace), set the P.L.A.N.A entry's `version` in `.claude-plugin/marketplace.json` to `X.Y.Z`. Commit it directly to `main` as `Update P.L.A.N.A to vX.Y.Z` and push. There's no local checkout, so clone it to a temp directory. This step gets forgotten: the marketplace sat at 6.3.0 through two releases.
 
-5. **The Codex package.** Drew owns uploading Superpowers to the OpenAI plugin marketplace. `scripts/package-codex-plugin.sh` builds the archive. Build it from `main`, never `dev`.
+5. **The Codex package.** Drew owns uploading P.L.A.N.A to the OpenAI plugin marketplace. `scripts/package-codex-plugin.sh` builds the archive. Build it from `main`, never `dev`.
 
 ## 6. Verify
 

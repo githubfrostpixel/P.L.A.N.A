@@ -29,7 +29,7 @@ fs.readFileSync = function (...args) {
 };
 
 const mod = await import(pathToFileURL(pluginPath).href);
-const plugin = await mod.SuperpowersPlugin({ client: {}, directory: '.' });
+const plugin = await mod.PlanaPlugin({ client: {}, directory: '.' });
 const transform = plugin['experimental.chat.messages.transform'];
 
 // Mapping constants are flavor-specific (#opencode-v2): V1 keeps the 1.18.x
@@ -96,7 +96,7 @@ if (failures.length > 0) {
 console.log(JSON.stringify(result, null, 2));
 
 function isBootstrapSkillPath(filePath) {
-  return String(filePath).replaceAll('\\', '/').includes('using-superpowers/SKILL.md');
+  return String(filePath).replaceAll('\\', '/').includes('using-plana/SKILL.md');
 }
 
 function makeOutput(text) {
@@ -219,7 +219,7 @@ function assertMappingConstants(mod) {
   return failures;
 }
 
-// #2583: skills reference each other as `superpowers:<name>` (the Claude Code
+// #2583: skills reference each other as `P.L.A.N.A:<name>` (the Claude Code
 // plugin namespace), but OpenCode V1 and V2 register bare ids (`brainstorming`)
 // and their `skill` tools do an exact lookup, so a namespaced call fails with
 // "Unable to load skill". When the injected bootstrap contains namespaced
@@ -227,13 +227,13 @@ function assertMappingConstants(mod) {
 // the flavor's `skill` parameter (V1 `name`, V2 `id`).
 function assertTeachesBareSkillIds(flavor, text, param) {
   const failures = [];
-  const refs = [...new Set(text.match(/superpowers:[a-z0-9-]+/g) || [])];
+  const refs = [...new Set(text.match(/P.L.A.N.A:[a-z0-9-]+/g) || [])];
   if (refs.length === 0) return failures;
-  if (!text.includes('drop the `superpowers:` prefix')) {
-    failures.push(`expected ${flavor} bootstrap to tell the model to drop the superpowers: prefix (bootstrap references ${refs.join(', ')})`);
+  if (!text.includes('drop the `P.L.A.N.A:` prefix')) {
+    failures.push(`expected ${flavor} bootstrap to tell the model to drop the P.L.A.N.A: prefix (bootstrap references ${refs.join(', ')})`);
   }
-  if (!text.includes(`\`superpowers:brainstorming\` → \`skill\` with \`${param}: "brainstorming"\``)) {
-    failures.push(`expected ${flavor} bootstrap to show superpowers:brainstorming loading as \`skill\` with \`${param}: "brainstorming"\``);
+  if (!text.includes(`\`P.L.A.N.A:brainstorming\` → \`skill\` with \`${param}: "brainstorming"\``)) {
+    failures.push(`expected ${flavor} bootstrap to show P.L.A.N.A:brainstorming loading as \`skill\` with \`${param}: "brainstorming"\``);
   }
   return failures;
 }

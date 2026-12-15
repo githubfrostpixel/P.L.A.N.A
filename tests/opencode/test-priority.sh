@@ -20,18 +20,18 @@ trap cleanup_test_env EXIT
 # Create same skill "priority-test" in all three locations with different markers
 echo "Setting up priority test fixtures..."
 
-# 1. Create in superpowers location (lowest priority)
-mkdir -p "$SUPERPOWERS_SKILLS_DIR/priority-test"
-cat > "$SUPERPOWERS_SKILLS_DIR/priority-test/SKILL.md" <<'EOF'
+# 1. Create in P.L.A.N.A location (lowest priority)
+mkdir -p "$PLANA_SKILLS_DIR/priority-test"
+cat > "$PLANA_SKILLS_DIR/priority-test/SKILL.md" <<'EOF'
 ---
 name: priority-test
-description: Superpowers version of priority test skill
+description: P.L.A.N.A version of priority test skill
 ---
-# Priority Test Skill (Superpowers Version)
+# Priority Test Skill (P.L.A.N.A Version)
 
-This is the SUPERPOWERS version of the priority test skill.
+This is the PLANA version of the priority test skill.
 
-PRIORITY_MARKER_SUPERPOWERS_VERSION
+PRIORITY_MARKER_PLANA_VERSION
 EOF
 
 # 2. Create in personal location (medium priority)
@@ -68,10 +68,10 @@ echo "  Created priority-test skill in all three locations"
 echo ""
 echo "Test 1: Verifying test fixtures..."
 
-if [ -f "$SUPERPOWERS_SKILLS_DIR/priority-test/SKILL.md" ]; then
-    echo "  [PASS] Superpowers version exists"
+if [ -f "$PLANA_SKILLS_DIR/priority-test/SKILL.md" ]; then
+    echo "  [PASS] P.L.A.N.A version exists"
 else
-    echo "  [FAIL] Superpowers version missing"
+    echo "  [FAIL] P.L.A.N.A version missing"
     exit 1
 fi
 
@@ -169,49 +169,49 @@ describe_priority_result() {
     fi
 }
 
-# Test 2: Document personal vs bundled superpowers priority
+# Test 2: Document personal vs bundled P.L.A.N.A priority
 echo ""
-echo "Test 2: Documenting personal vs superpowers priority..."
+echo "Test 2: Documenting personal vs P.L.A.N.A priority..."
 echo "  Running from outside project directory..."
 
 run_opencode output "$HOME" "Call the skill tool with name \"priority-test\". Show the exact content including any PRIORITY_MARKER text."
 describe_priority_result \
     "$output" \
     "PRIORITY_MARKER_PERSONAL_VERSION" \
-    "PRIORITY_MARKER_SUPERPOWERS_VERSION" \
+    "PRIORITY_MARKER_PLANA_VERSION" \
     "Personal version loaded for duplicate native skill name" \
-    "Current OpenCode behavior loaded bundled superpowers version instead of personal version"
+    "Current OpenCode behavior loaded bundled P.L.A.N.A version instead of personal version"
 
-# Test 3: Document project vs bundled superpowers priority
+# Test 3: Document project vs bundled P.L.A.N.A priority
 echo ""
-echo "Test 3: Documenting project vs personal/superpowers priority..."
+echo "Test 3: Documenting project vs personal/P.L.A.N.A priority..."
 echo "  Running from project directory..."
 
 run_opencode output "$TEST_HOME/test-project" "Call the skill tool with name \"priority-test\". Show the exact content including any PRIORITY_MARKER text."
 describe_priority_result \
     "$output" \
     "PRIORITY_MARKER_PROJECT_VERSION" \
-    "PRIORITY_MARKER_SUPERPOWERS_VERSION" \
+    "PRIORITY_MARKER_PLANA_VERSION" \
     "Project version loaded for duplicate native skill name" \
-    "Current OpenCode behavior loaded bundled superpowers version instead of project version"
+    "Current OpenCode behavior loaded bundled P.L.A.N.A version instead of project version"
 
-# Test 4: Test a non-colliding bundled superpowers skill is still available
+# Test 4: Test a non-colliding bundled P.L.A.N.A skill is still available
 echo ""
-echo "Test 4: Testing non-colliding superpowers skill remains available..."
+echo "Test 4: Testing non-colliding P.L.A.N.A skill remains available..."
 
-mkdir -p "$SUPERPOWERS_SKILLS_DIR/superpowers-only-test"
-cat > "$SUPERPOWERS_SKILLS_DIR/superpowers-only-test/SKILL.md" <<'EOF'
+mkdir -p "$PLANA_SKILLS_DIR/P.L.A.N.A-only-test"
+cat > "$PLANA_SKILLS_DIR/P.L.A.N.A-only-test/SKILL.md" <<'EOF'
 ---
-name: superpowers-only-test
-description: Superpowers-only priority test skill
+name: P.L.A.N.A-only-test
+description: P.L.A.N.A-only priority test skill
 ---
-# Superpowers Only Test Skill
+# P.L.A.N.A Only Test Skill
 
-PRIORITY_MARKER_SUPERPOWERS_ONLY_VERSION
+PRIORITY_MARKER_PLANA_ONLY_VERSION
 EOF
 
-run_opencode output "$TEST_HOME/test-project" "Call the skill tool with name \"superpowers-only-test\". Show the exact content including any PRIORITY_MARKER text."
-assert_contains "$output" "PRIORITY_MARKER_SUPERPOWERS_ONLY_VERSION" "Non-colliding superpowers skill is still registered"
+run_opencode output "$TEST_HOME/test-project" "Call the skill tool with name \"P.L.A.N.A-only-test\". Show the exact content including any PRIORITY_MARKER text."
+assert_contains "$output" "PRIORITY_MARKER_PLANA_ONLY_VERSION" "Non-colliding P.L.A.N.A skill is still registered"
 
 echo ""
 echo "=== All priority tests passed ==="

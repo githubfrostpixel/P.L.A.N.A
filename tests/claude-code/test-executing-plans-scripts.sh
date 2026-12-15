@@ -65,7 +65,7 @@ PLAN
     # --- task-start: brief path + BASE in one call ---
     local out
     out="$(cd "$repo" && "$EP_SCRIPTS/task-start" plan.md 1)"
-    if [[ "$out" == *"brief: $repo/.superpowers/sdd/plan/task-1-brief.md"* ]]; then
+    if [[ "$out" == *"brief: $repo/.plana/sdd/plan/task-1-brief.md"* ]]; then
         pass "task-start prints the brief path under the plan's workspace"
     else
         fail "task-start prints the brief path under the plan's workspace"
@@ -77,7 +77,7 @@ PLAN
         fail "task-start prints BASE as the current HEAD"
         echo "    got: $out"
     fi
-    if [[ -s "$repo/.superpowers/sdd/plan/task-1-brief.md" ]]; then
+    if [[ -s "$repo/.plana/sdd/plan/task-1-brief.md" ]]; then
         pass "task-start writes the brief file"
     else
         fail "task-start writes the brief file"
@@ -89,7 +89,7 @@ PLAN
     head="$(cd "$repo" && git rev-parse HEAD)"
     out="$(cd "$repo" && "$EP_SCRIPTS/task-done" plan.md 1 "$base" -- sh -c 'echo "Ran 3 tests"; echo OK')"
     rc=$?
-    local ledger="$repo/.superpowers/sdd/plan/progress.md"
+    local ledger="$repo/.plana/sdd/plan/progress.md"
     local expected="Task 1: complete (commits ${base:0:7}..${head:0:7}, tests: sh -c 'echo \"Ran 3 tests\"; echo OK' → exit 0 — OK (log: task-1-tests.log))"
     if [[ -f "$ledger" ]] && grep -qF "$expected" "$ledger"; then
         pass "task-done appends the completion line with commit range and test result"
@@ -104,7 +104,7 @@ PLAN
         fail "task-done prints the tail of the test output"
         echo "    got: $out"
     fi
-    if [[ -s "$repo/.superpowers/sdd/plan/task-1-tests.log" ]]; then
+    if [[ -s "$repo/.plana/sdd/plan/task-1-tests.log" ]]; then
         pass "task-done keeps the full test output in the workspace"
     else
         fail "task-done keeps the full test output in the workspace"
@@ -199,7 +199,7 @@ PLAN
 
     local noexec_start_out="" noexec_start_rc=0
     noexec_start_out="$(cd "$noexec_repo" && bash "$stripped/executing-plans/scripts/task-start" plan.md 1 2>&1)" || noexec_start_rc=$?
-    if [[ "$noexec_start_rc" -eq 0 && -s "$noexec_repo/.superpowers/sdd/plan/task-1-brief.md" && "$noexec_start_out" == *"base: $noexec_base"* ]]; then
+    if [[ "$noexec_start_rc" -eq 0 && -s "$noexec_repo/.plana/sdd/plan/task-1-brief.md" && "$noexec_start_out" == *"base: $noexec_base"* ]]; then
         pass "bash task-start succeeds when all scripts have execute bits stripped"
     else
         fail "bash task-start succeeds when all scripts have execute bits stripped (rc=$noexec_start_rc)"
@@ -211,7 +211,7 @@ PLAN
     noexec_head="$(cd "$noexec_repo" && git rev-parse HEAD)"
     local noexec_done_out="" noexec_done_rc=0
     noexec_done_out="$(cd "$noexec_repo" && bash "$stripped/executing-plans/scripts/task-done" plan.md 1 "$noexec_base" -- echo noexec-ok 2>&1)" || noexec_done_rc=$?
-    local noexec_ledger="$noexec_repo/.superpowers/sdd/plan/progress.md"
+    local noexec_ledger="$noexec_repo/.plana/sdd/plan/progress.md"
     local noexec_expected="Task 1: complete (commits ${noexec_base:0:7}..${noexec_head:0:7}, tests: echo noexec-ok → exit 0 — noexec-ok (log: task-1-tests.log))"
     if [[ "$noexec_done_rc" -eq 0 && -f "$noexec_ledger" ]] && grep -qF "$noexec_expected" "$noexec_ledger"; then
         pass "bash task-done succeeds when all scripts have execute bits stripped"
@@ -235,7 +235,7 @@ PLAN
     ( cd "$del_repo" && git rm -q docs/plans/gone.md && git "${git_id[@]}" commit -qm "delete plan" )
     del_head="$(cd "$del_repo" && git rev-parse HEAD)"
     ( cd "$del_repo" && "$EP_SCRIPTS/task-done" docs/plans/gone.md 1 "$del_base" -- echo gone-ok >/dev/null 2>&1 ) || del_rc=$?
-    local del_ledger="$del_repo/.superpowers/sdd/gone/progress.md"
+    local del_ledger="$del_repo/.plana/sdd/gone/progress.md"
     local del_expected="Task 1: complete (commits ${del_base:0:7}..${del_head:0:7}, tests: echo gone-ok → exit 0 — gone-ok (log: task-1-tests.log))"
     if [[ "$del_rc" -eq 0 && -f "$del_ledger" ]] && grep -qF "$del_expected" "$del_ledger"; then
         pass "task-done succeeds after plan is deleted when task-start cached brief (#2630)"
@@ -278,7 +278,7 @@ PLAN
             echo "    got: $out"
         fi
     done
-    if [[ ! -e "$TEST_ROOT/unborn/.superpowers" && ! -e "$TEST_ROOT/no-repo/.superpowers" ]]; then
+    if [[ ! -e "$TEST_ROOT/unborn/.plana" && ! -e "$TEST_ROOT/no-repo/.plana" ]]; then
         pass "nothing is written without a usable repository"
     else
         fail "nothing is written without a usable repository"
@@ -290,7 +290,7 @@ PLAN
     msg="SDD scripts must run from inside the git working tree you're executing in, with at least one commit (current directory: $TEST_ROOT/no-repo). If this is a new project, run 'git init' and make a first commit, then rerun."
     local before head_now
     head_now="$(cd "$repo" && git rev-parse HEAD)"
-    before="$(find "$repo/.superpowers" | sort; cat "$repo/.superpowers/sdd/plan/progress.md")"
+    before="$(find "$repo/.plana" | sort; cat "$repo/.plana/sdd/plan/progress.md")"
     rc=0
     out="$(cd "$TEST_ROOT/no-repo" && "$EP_SCRIPTS/task-start" "$repo/plan.md" 2 2>&1)" || rc=$?
     if [[ "$rc" -eq 2 && "$out" == "$msg"$'\n'"git said: fatal: not a git repository"* ]]; then
@@ -309,7 +309,7 @@ PLAN
         echo "    exit: $rc"
         echo "    got: $out"
     fi
-    if [[ "$(find "$repo/.superpowers" | sort; cat "$repo/.superpowers/sdd/plan/progress.md")" == "$before" && ! -e "$TEST_ROOT/no-repo/.superpowers" ]]; then
+    if [[ "$(find "$repo/.plana" | sort; cat "$repo/.plana/sdd/plan/progress.md")" == "$before" && ! -e "$TEST_ROOT/no-repo/.plana" ]]; then
         pass "outside any repository, task-start and task-done write nothing to the plan's repository"
     else
         fail "outside any repository, task-start and task-done write nothing to the plan's repository"

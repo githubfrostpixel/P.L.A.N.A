@@ -1,0 +1,19 @@
+SuperpowersPlugin	PlanaPlugin
+SUPERPOWERS	PLANA
+Superpowers	P.L.A.N.A
+superpowersSkillsDir	planaSkillsDir
+superpowers.js	plana.js
+superpowers-small.svg	plana-small.svg
+superpowers.ts	plana.ts
+docs/superpowers	docs/plana
+.superpowers	.plana
+using-superpowers	using-plana
+diagnosing-superpowers	diagnosing-plana
+superpowers:	P.L.A.N.A:
+superpowers	P.L.A.N.A
+P.L.A.N.A-dev	plana-dev
+_set_P.L.A.N.A_root_default	_set_plana_root_default
+"name": "P.L.A.N.A"	"name": "plana"
+"name":"P.L.A.N.A"	"name":"plana"
+id: 'P.L.A.N.A'	id: 'plana'
+diagnosing-P.L.A.N.A	diagnosing-plana

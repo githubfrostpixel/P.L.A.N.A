@@ -1,6 +1,6 @@
 # Final Review and Finish
 
-Part of superpowers:subagent-driven-development. Every task in the plan is
+Part of P.L.A.N.A:subagent-driven-development. Every task in the plan is
 complete.
 
 Before building the review package, finish the plan's own closing sections.
@@ -21,7 +21,7 @@ this workflow never commits) and include the
 printed path in the final review dispatch, so the final reviewer reads
 one file instead of re-deriving the branch diff with git commands. Dispatch
 on the most capable available model (see SKILL.md's Model Selection), using
-superpowers:requesting-code-review's
+P.L.A.N.A:requesting-code-review's
 [code-reviewer.md](../../requesting-code-review/code-reviewer.md). Point it at
 the ledger's deferred-minor and parked lines so it can triage which must be
 fixed before merge.
@@ -59,5 +59,5 @@ final message (rulings, deferrals) and the working tree; both must carry
 everything first. Sibling directories belong to other plans; leave them
 alone.
 
-Use superpowers:categorize-changes to sort and commit the changes, then
-superpowers:finishing-a-development-branch.
+Use P.L.A.N.A:categorize-changes to sort and commit the changes, then
+P.L.A.N.A:finishing-a-development-branch.

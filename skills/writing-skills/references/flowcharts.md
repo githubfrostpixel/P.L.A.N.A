@@ -1,6 +1,6 @@
 # Flowcharts in Skills
 
-Part of superpowers:writing-skills.
+Part of P.L.A.N.A:writing-skills.
 
 ## Flowchart Usage
 

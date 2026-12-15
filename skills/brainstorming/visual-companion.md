@@ -39,8 +39,8 @@ bash scripts/start-server.sh --project-dir /path/to/project --open
 
 # Returns: {"type":"server-started","port":52341,
 #           "url":"http://localhost:52341/?key=ab12…",
-#           "screen_dir":"/path/to/project/.superpowers/brainstorm/12345-1706000000/content",
-#           "state_dir":"/path/to/project/.superpowers/brainstorm/12345-1706000000/state"}
+#           "screen_dir":"/path/to/project/.plana/brainstorm/12345-1706000000/content",
+#           "state_dir":"/path/to/project/.plana/brainstorm/12345-1706000000/state"}
 ```
 
 Save `screen_dir` and `state_dir` from the response. With `--open`, the browser opens itself when you push the first screen — you don't need to ask the user to open it, but still share the URL as a fallback (headless/remote setups won't auto-open).
@@ -53,9 +53,9 @@ the network can't read the screens or inject events. After the first load the
 browser remembers the key via a cookie, so reloads and `/files/*` assets work
 without repeating it.
 
-**Finding connection info:** The server writes its startup JSON to `$STATE_DIR/server-info`. If you launched the server in the background and didn't capture stdout, read that file to get the URL and port. When using `--project-dir`, check `<project>/.superpowers/brainstorm/` for the session directory.
+**Finding connection info:** The server writes its startup JSON to `$STATE_DIR/server-info`. If you launched the server in the background and didn't capture stdout, read that file to get the URL and port. When using `--project-dir`, check `<project>/.plana/brainstorm/` for the session directory.
 
-**Note:** Pass the project root as `--project-dir` so mockups persist in `.superpowers/brainstorm/` and survive server restarts. Without it, files go to `/tmp` and get cleaned up. Remind the user to add `.superpowers/` to `.gitignore` if it's not already there.
+**Note:** Pass the project root as `--project-dir` so mockups persist in `.plana/brainstorm/` and survive server restarts. Without it, files go to `/tmp` and get cleaned up. Remind the user to add `.plana/` to `.gitignore` if it's not already there.
 
 **Launching the server by platform:**
 
@@ -94,7 +94,7 @@ bash scripts/start-server.sh --project-dir /path/to/project --open --foreground
 ```bash
 # Cursor reaps detached processes. The script auto-detects Cursor and switches
 # to foreground mode. Set block_until_ms: 0 on the Shell tool call so the
-# server survives across turns, then read <project>/.superpowers/brainstorm/<session>/state/server-info
+# server survives across turns, then read <project>/.plana/brainstorm/<session>/state/server-info
 # on the next turn (or capture server-started JSON if already emitted) for url, screen_dir, and state_dir.
 bash scripts/start-server.sh --project-dir /path/to/project --open
 ```
@@ -300,10 +300,10 @@ If `$STATE_DIR/events` doesn't exist, the user didn't interact with the browser 
 
 ```bash
 # Pass the session directory (the parent of state_dir from server-info):
-bash scripts/stop-server.sh /path/to/project/.superpowers/brainstorm/12345-1706000000
+bash scripts/stop-server.sh /path/to/project/.plana/brainstorm/12345-1706000000
 ```
 
-If the session used `--project-dir`, mockup files persist in `.superpowers/brainstorm/` for later reference. Only `/tmp` sessions get deleted on stop.
+If the session used `--project-dir`, mockup files persist in `.plana/brainstorm/` for later reference. Only `/tmp` sessions get deleted on stop.
 
 ## Reference
 

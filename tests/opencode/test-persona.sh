@@ -12,17 +12,17 @@ source "$SCRIPT_DIR/setup.sh"
 trap cleanup_test_env EXIT
 
 run_present_file_check() {
-    node "$SCRIPT_DIR/test-persona.mjs" "$SUPERPOWERS_PLUGIN_FILE" present
+    node "$SCRIPT_DIR/test-persona.mjs" "$PLANA_PLUGIN_FILE" present
 }
 
 run_missing_file_check() {
-    mv "$SUPERPOWERS_DIR/persona/PLANA.md" "$TEST_HOME/PLANA.md.bak"
+    mv "$PLANA_DIR/persona/PLANA.md" "$TEST_HOME/PLANA.md.bak"
 
-    node "$SCRIPT_DIR/test-persona.mjs" "$SUPERPOWERS_PLUGIN_FILE" missing
+    node "$SCRIPT_DIR/test-persona.mjs" "$PLANA_PLUGIN_FILE" missing
 }
 
 run_disabled_check() {
-    node "$SCRIPT_DIR/test-persona.mjs" "$SUPERPOWERS_PLUGIN_FILE" disabled
+    node "$SCRIPT_DIR/test-persona.mjs" "$PLANA_PLUGIN_FILE" disabled
 }
 
 echo "Test 1: Injects the persona with the bootstrap and caches it..."

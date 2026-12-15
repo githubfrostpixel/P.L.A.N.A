@@ -8,8 +8,8 @@ import test from 'node:test';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, '../..');
 const packageJsonPath = resolve(repoRoot, 'package.json');
-const extensionPath = resolve(repoRoot, '.pi/extensions/superpowers.ts');
-const piToolsPath = resolve(repoRoot, 'skills/using-superpowers/references/pi-tools.md');
+const extensionPath = resolve(repoRoot, '.pi/extensions/plana.ts');
+const piToolsPath = resolve(repoRoot, 'skills/using-plana/references/pi-tools.md');
 
 async function readPackageJson() {
   return JSON.parse(await readFile(packageJsonPath, 'utf8'));
@@ -53,10 +53,10 @@ function textOf(message) {
 test('package.json declares a pi package with skills and extension resources', async () => {
   const pkg = await readPackageJson();
 
-  assert.equal(pkg.name, 'superpowers');
+  assert.equal(pkg.name, 'P.L.A.N.A');
   assert.ok(pkg.keywords.includes('pi-package'));
   assert.deepEqual(pkg.pi.skills, ['./skills']);
-  assert.deepEqual(pkg.pi.extensions, ['./.pi/extensions/superpowers.ts']);
+  assert.deepEqual(pkg.pi.extensions, ['./.pi/extensions/plana.ts']);
 });
 
 test('extension leaves package skill discovery to Pi and registers lifecycle hooks', async () => {
@@ -83,13 +83,13 @@ test('startup context injects the bootstrap as one user message', async () => {
 
   assert.equal(result.messages.length, 2);
   assert.equal(result.messages[0].role, 'user');
-  assert.match(textOf(result.messages[0]), /You have superpowers/);
+  assert.match(textOf(result.messages[0]), /You have P.L.A.N.A/);
   assert.match(textOf(result.messages[0]), /Pi tool mapping/);
   assert.equal(result.messages[1], originalMessages[0]);
 
   const repeatedProviderRequest = await context({ type: 'context', messages: originalMessages }, {});
   assert.equal(repeatedProviderRequest.messages.length, 2);
-  assert.match(textOf(repeatedProviderRequest.messages[0]), /You have superpowers/);
+  assert.match(textOf(repeatedProviderRequest.messages[0]), /You have P.L.A.N.A/);
 
   const alreadyInjected = await context({ type: 'context', messages: result.messages }, {});
   assert.equal(alreadyInjected, undefined, 'bootstrap should not duplicate when already present');
@@ -120,7 +120,7 @@ test('every provider request of every prompt in a session carries the bootstrap'
       const label = `prompt ${promptIndex + 1}, provider request ${request}`;
       assert.ok(result, `${label}: bootstrap missing`);
       assert.equal(result.messages.length, history.length + 1, `${label}: expected exactly one bootstrap message`);
-      assert.match(textOf(result.messages[0]), /You have superpowers/, `${label}: bootstrap not first`);
+      assert.match(textOf(result.messages[0]), /You have P.L.A.N.A/, `${label}: bootstrap not first`);
       history.push({ role: 'assistant', content: [{ type: 'text', text: 'ok' }], timestamp: promptIndex });
       await emit(handlers, 'turn_end', {});
     }
@@ -143,7 +143,7 @@ test('session_compact injects bootstrap after compaction summaries, not before c
   assert.equal(result.messages.length, 3);
   assert.equal(result.messages[0], summary);
   assert.equal(result.messages[1].role, 'user');
-  assert.match(textOf(result.messages[1]), /You have superpowers/);
+  assert.match(textOf(result.messages[1]), /You have P.L.A.N.A/);
   assert.equal(result.messages[2], user);
 });
 

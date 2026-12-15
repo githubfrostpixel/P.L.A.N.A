@@ -1,6 +1,6 @@
 # Writing SKILL.md for Discovery
 
-Part of superpowers:writing-skills: the SKILL.md template and how to name,
+Part of P.L.A.N.A:writing-skills: the SKILL.md template and how to name,
 describe and size a skill so agents find it and read it.
 
 ## SKILL.md Structure
@@ -128,7 +128,7 @@ Use words an agent would search for:
 
 **Size limits:**
 - **Every-session / bootstrap skills:** Aim for `<500 words` (`wc -w path/to/skill/SKILL.md`) — they load into every conversation, so every line pays rent on every session.
-- **On-demand `SKILL.md` files:** Keep under 20,000 bytes (`wc -c path/to/skill/SKILL.md`). In the Superpowers repository, `tests/skill-size/test-skill-size.sh` enforces this ceiling for every skill.
+- **On-demand `SKILL.md` files:** Keep under 20,000 bytes (`wc -c path/to/skill/SKILL.md`). In the P.L.A.N.A repository, `tests/skill-size/test-skill-size.sh` enforces this ceiling for every skill.
 - Move heavy reference material or conditional workflows into `references/` so the agent reads them fresh from disk only at the step that needs them.
 - Write only what the agent would not know or do without being told.
 
@@ -179,7 +179,7 @@ wc -w path/to/bootstrap-skill/SKILL.md
 # Every SKILL.md must stay under 20,000 bytes
 wc -c path/to/skill/SKILL.md
 
-# When working inside the Superpowers repository checkout:
+# When working inside the P.L.A.N.A repository checkout:
 bash tests/skill-size/test-skill-size.sh
 ```
 
@@ -198,8 +198,8 @@ bash tests/skill-size/test-skill-size.sh
 **When writing documentation that references other skills:**
 
 Use skill name only, with explicit requirement markers:
-- ✅ Good: `**REQUIRED SUB-SKILL:** Use superpowers:test-driven-development`
-- ✅ Good: `**REQUIRED BACKGROUND:** You MUST understand superpowers:systematic-debugging`
+- ✅ Good: `**REQUIRED SUB-SKILL:** Use P.L.A.N.A:test-driven-development`
+- ✅ Good: `**REQUIRED BACKGROUND:** You MUST understand P.L.A.N.A:systematic-debugging`
 - ❌ Bad: `See skills/testing/test-driven-development` (unclear if required)
 - ❌ Bad: `@skills/testing/test-driven-development/SKILL.md` (force-loads, burns context)
 

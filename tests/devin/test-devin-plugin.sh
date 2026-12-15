@@ -32,8 +32,8 @@ manifest_path = Path(sys.argv[1])
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 repo_root = manifest_path.parents[1]
 
-if manifest.get("name") != "superpowers":
-    raise AssertionError(f"plugin name: expected 'superpowers', got {manifest.get('name')!r}")
+if manifest.get("name") != "P.L.A.N.A":
+    raise AssertionError(f"plugin name: expected 'P.L.A.N.A', got {manifest.get('name')!r}")
 
 package = json.loads((repo_root / "package.json").read_text(encoding="utf-8"))
 if manifest.get("version") != package.get("version"):
@@ -41,7 +41,7 @@ if manifest.get("version") != package.get("version"):
         f"manifest version {manifest.get('version')!r} != package.json version {package.get('version')!r}"
     )
 
-# Superpowers keeps .devin-plugin/plugin.json skills-only (auto-discovered
+# P.L.A.N.A keeps .devin-plugin/plugin.json skills-only (auto-discovered
 # from ./skills/); reject extra manifest fields that configure hooks or overrides.
 unsupported = ["skills", "hooks", "commands", "sessionStart", "contextFileName", "inject"]
 present = sorted(field for field in unsupported if field in manifest)

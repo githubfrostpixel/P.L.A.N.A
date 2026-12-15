@@ -1,6 +1,6 @@
-# Superpowers
+# P.L.A.N.A
 
-Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
+P.L.A.N.A is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
 
 ## Table of Contents
 
@@ -43,31 +43,31 @@ After you've signed off on the design, your agent puts together an implementatio
 
 Next up, once you say "go", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together. Nothing is committed along the way: when the work is done, the *categorize-changes* skill proposes how the changes group into commits, and you approve the grouping before anything is committed.
 
-There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers.
+There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has P.L.A.N.A.
 
 ## Commercial Services
 
-If you're using Superpowers in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don't hesitate to drop us a line at sales@primeradiant.com.
+If you're using P.L.A.N.A in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don't hesitate to drop us a line at sales@primeradiant.com.
 
 ## Installation
 
-Installation differs by harness. If you use more than one, install Superpowers separately for each one.
+Installation differs by harness. If you use more than one, install P.L.A.N.A separately for each one.
 
 ### Claude Code
 
-Superpowers is available via the [official Claude plugin marketplace](https://claude.com/plugins/superpowers)
+P.L.A.N.A is available via the [official Claude plugin marketplace](https://claude.com/plugins/P.L.A.N.A)
 
 #### Official Marketplace
 
 - Install the plugin from Anthropic's official marketplace:
 
   ```bash
-  /plugin install superpowers@claude-plugins-official
+  /plugin install P.L.A.N.A@claude-plugins-official
   ```
 
-#### Superpowers Marketplace
+#### P.L.A.N.A Marketplace
 
-The Superpowers marketplace provides Superpowers and some other related plugins for Claude Code.
+The P.L.A.N.A marketplace provides P.L.A.N.A and some other related plugins for Claude Code.
 
 - Register the marketplace:
 
@@ -78,32 +78,32 @@ The Superpowers marketplace provides Superpowers and some other related plugins 
 - Install the plugin from this marketplace:
 
   ```bash
-  /plugin install superpowers@superpowers-marketplace
+  /plugin install P.L.A.N.A@P.L.A.N.A-marketplace
   ```
 
 ### Antigravity
 
-Install Superpowers as a plugin from this repository:
+Install P.L.A.N.A as a plugin from this repository:
 
 ```bash
 agy plugin install https://github.com/obra/superpowers
 ```
 
 Antigravity lists each installed skill's description, and the description of
-the `using-superpowers` skill prompts the model to load that skill at the start
+the `using-plana` skill prompts the model to load that skill at the start
 of a conversation. Reinstall with the same command to update.
 
 ### Codex App
 
-Superpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).
+P.L.A.N.A is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).
 
 - In the Codex app, click on Plugins in the sidebar.
-- You should see `Superpowers` in the Coding section.
-- Click the `+` next to Superpowers and follow the prompts.
+- You should see `P.L.A.N.A` in the Coding section.
+- Click the `+` next to P.L.A.N.A and follow the prompts.
 
 ### Codex CLI
 
-Superpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).
+P.L.A.N.A is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).
 
 - Open the plugin search interface:
 
@@ -111,10 +111,10 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
   /plugins
   ```
 
-- Search for Superpowers:
+- Search for P.L.A.N.A:
 
   ```bash
-  superpowers
+  P.L.A.N.A
   ```
 
 - Select `Install Plugin`.
@@ -124,10 +124,10 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - In Cursor Agent chat, install from marketplace:
 
   ```text
-  /add-plugin superpowers
+  /add-plugin P.L.A.N.A
   ```
 
-- Or search for "superpowers" in the plugin marketplace.
+- Or search for "P.L.A.N.A" in the plugin marketplace.
 
 ### Devin CLI
 
@@ -140,7 +140,7 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Update to the latest version with:
 
   ```bash
-  devin plugins update superpowers
+  devin plugins update P.L.A.N.A
   ```
 
 ### Factory Droid
@@ -154,7 +154,7 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Install the plugin:
 
   ```bash
-  droid plugin install superpowers@superpowers
+  droid plugin install P.L.A.N.A@P.L.A.N.A
   ```
 
 ### Gemini CLI
@@ -168,7 +168,7 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Update later:
 
   ```bash
-  gemini extensions update superpowers
+  gemini extensions update P.L.A.N.A
   ```
 
 ### GitHub Copilot CLI
@@ -182,20 +182,20 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Install the plugin:
 
   ```bash
-  copilot plugin install superpowers@superpowers-marketplace
+  copilot plugin install P.L.A.N.A@P.L.A.N.A-marketplace
   ```
 
 ### Grok Build CLI
 
-Superpowers is available via the [official Grok plugin marketplace](https://github.com/xai-org/plugin-marketplace).
+P.L.A.N.A is available via the [official Grok plugin marketplace](https://github.com/xai-org/plugin-marketplace).
 
 - Install the plugin from xAI's official marketplace:
 
   ```bash
-  grok plugin install superpowers@xai-official --trust
+  grok plugin install P.L.A.N.A@xai-official --trust
   ```
 
-- Or open the marketplace in the TUI, search for Superpowers, and install it:
+- Or open the marketplace in the TUI, search for P.L.A.N.A, and install it:
 
   ```text
   /marketplace
@@ -203,7 +203,7 @@ Superpowers is available via the [official Grok plugin marketplace](https://gith
 
 ### Kimi Code
 
-Superpowers is available in Kimi Code's plugin marketplace.
+P.L.A.N.A is available in Kimi Code's plugin marketplace.
 
 - Open Kimi Code's plugin manager:
 
@@ -211,7 +211,7 @@ Superpowers is available in Kimi Code's plugin marketplace.
   /plugins
   ```
 
-- Go to `Marketplace` > `Superpowers` and install it.
+- Go to `Marketplace` > `P.L.A.N.A` and install it.
 
 - Or install directly from this repository:
 
@@ -223,7 +223,7 @@ Superpowers is available in Kimi Code's plugin marketplace.
 
 ### OpenCode
 
-OpenCode uses its own plugin install; install Superpowers separately even if you
+OpenCode uses its own plugin install; install P.L.A.N.A separately even if you
 already use it in another harness.
 
 - Tell OpenCode:
@@ -245,7 +245,7 @@ delete `persona/PLANA.md` to remove it entirely.
 
 ### Pi
 
-Install Superpowers as a Pi package from this repository:
+Install P.L.A.N.A as a Pi package from this repository:
 
 ```bash
 pi install git:github.com/obra/superpowers
@@ -254,16 +254,16 @@ pi install git:github.com/obra/superpowers
 For local development, run Pi with this checkout loaded as a temporary package:
 
 ```bash
-pi -e /path/to/superpowers
+pi -e /path/to/P.L.A.N.A
 ```
 
-The Pi package loads the Superpowers skills and a small extension that injects the `using-superpowers` bootstrap into every provider request (including after compaction). Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
+The Pi package loads the P.L.A.N.A skills and a small extension that injects the `using-plana` bootstrap into every provider request (including after compaction). Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
 
 ### Qwen Code
 
 Qwen Code installs plugins from Claude Code marketplaces directly.
 
-- Install the plugin from this repository, and pick `superpowers` when prompted:
+- Install the plugin from this repository, and pick `P.L.A.N.A` when prompted:
 
   ```bash
   qwen extensions install obra/superpowers
@@ -272,12 +272,12 @@ Qwen Code installs plugins from Claude Code marketplaces directly.
 - Update later:
 
   ```bash
-  qwen extensions update superpowers
+  qwen extensions update P.L.A.N.A
   ```
 
 ### Hermes Agent
 
-Install Superpowers as a Hermes plugin from this repository:
+Install P.L.A.N.A as a Hermes plugin from this repository:
 
 ```bash
 hermes plugins install obra/superpowers --enable
@@ -289,27 +289,27 @@ turn loses the bootstrap — start a fresh session if skills stop triggering.
 
 ### Muse
 
-Superpowers is available as a native Muse plugin — same repo, same skills, all harnesses. The `using-superpowers` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Cursor, and the other hook-based harnesses — no per-session opt-in.
+P.L.A.N.A is available as a native Muse plugin — same repo, same skills, all harnesses. The `using-plana` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Cursor, and the other hook-based harnesses — no per-session opt-in.
 
 - Install from a local checkout:
 
   ```bash
   muse plugins install ./
-  muse plugins approve superpowers
+  muse plugins approve P.L.A.N.A
   ```
 
   Or clone and install:
 
   ```bash
   git clone https://github.com/obra/superpowers.git
-  muse plugins install ./superpowers
-  muse plugins approve superpowers
+  muse plugins install ./P.L.A.N.A
+  muse plugins approve P.L.A.N.A
   ```
 
 - Update later:
 
   ```bash
-  muse plugins update superpowers
+  muse plugins update P.L.A.N.A
   ```
 
 Restart any active Muse sessions after installing so the `SessionStart` hook takes effect — skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` — a working install auto-triggers `brainstorming` before any code is written. Version is tracked in `.version-bump.json` so `scripts/bump-version.sh` keeps it in sync.
@@ -336,17 +336,17 @@ Restart any active Muse sessions after installing so the `SessionStart` hook tak
 
 ## When Something Goes Wrong
 
-Sometimes a session misbehaves: a skill fires when it shouldn't, stays silent when it should, or the agent ignores its plan, repeats work, or burns more tokens than you'd expect. Ask your coding agent to "figure out what went wrong with superpowers in this session" and it will invoke the **diagnosing-superpowers** skill. To examine an earlier session, name it: "figure out what went wrong with superpowers in session `<id>`".
+Sometimes a session misbehaves: a skill fires when it shouldn't, stays silent when it should, or the agent ignores its plan, repeats work, or burns more tokens than you'd expect. Ask your coding agent to "figure out what went wrong with P.L.A.N.A in this session" and it will invoke the **diagnosing-plana** skill. To examine an earlier session, name it: "figure out what went wrong with P.L.A.N.A in session `<id>`".
 
 The skill reads the session transcript, reports what happened with line-level evidence, and, if you want, packages a scrubbed bundle for a bug report.
 
 ## Community
 
-Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of the folks at [Prime Radiant](https://primeradiant.com).
+P.L.A.N.A is built by [Jesse Vincent](https://blog.fsck.com) and the rest of the folks at [Prime Radiant](https://primeradiant.com).
 
-- **Discord**: [Join us](https://discord.gg/35wsABTejz) for community support, questions, and sharing what you're building with Superpowers
+- **Discord**: [Join us](https://discord.gg/35wsABTejz) for community support, questions, and sharing what you're building with P.L.A.N.A
 - **Issues**: https://github.com/obra/superpowers/issues
-- **Release announcements**: [Sign up](https://primeradiant.com/superpowers/) to get notified about new versions
+- **Release announcements**: [Sign up](https://primeradiant.com/P.L.A.N.A/) to get notified about new versions
 
 ## What's Inside
 
@@ -358,7 +358,7 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 **Debugging**
 - **systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
 - **verification-before-completion** - Ensure it's actually fixed
-- **diagnosing-superpowers** - Work out what went wrong in a session, with evidence; export a scrubbed bundle or file an issue
+- **diagnosing-plana** - Work out what went wrong in a session, with evidence; export a scrubbed bundle or file an issue
 
 **Collaboration** 
 - **brainstorming** - Drawing out intent before building
@@ -374,7 +374,7 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 
 **Meta**
 - **writing-skills** - Create new skills following best practices (includes testing methodology)
-- **using-superpowers** - Introduction to the skills system
+- **using-plana** - Introduction to the skills system
 
 ## Philosophy
 
@@ -384,11 +384,11 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 - **Complexity reduction** - Simplicity as primary goal
 - **Evidence over claims** - Verify before declaring success
 
-Read [the original release announcement](https://blog.fsck.com/2025/10/09/superpowers/).
+Read [the original release announcement](https://blog.fsck.com/2025/10/09/P.L.A.N.A/).
 
 ## Contributing
 
-The general contribution process for Superpowers is below. Keep in mind that we don't generally accept contributions of new skills and that any updates to skills must work across all of the coding agents we support. We also don't accept agent-written PRs that fix issues filed by someone else unless a maintainer asked for one, even when you hit the same problem; add your report to the existing issue instead.
+The general contribution process for P.L.A.N.A is below. Keep in mind that we don't generally accept contributions of new skills and that any updates to skills must work across all of the coding agents we support. We also don't accept agent-written PRs that fix issues filed by someone else unless a maintainer asked for one, even when you hit the same problem; add your report to the existing issue instead.
 
 1. Fork the repository
 2. Switch to the 'dev' branch
@@ -396,13 +396,13 @@ The general contribution process for Superpowers is below. Keep in mind that we 
 4. Follow the `writing-skills` skill for creating and testing new and modified skills
 5. Submit a PR, filling in every section of the pull request template, including the summary a human writes in their own words.
 
-Skill-behavior tests use the Quorum eval harness from [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
+Skill-behavior tests use the Quorum eval harness from [P.L.A.N.A-evals](https://github.com/prime-radiant-inc/P.L.A.N.A-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
 
 See `skills/writing-skills/SKILL.md` for the complete guide.
 
 ## Updating
 
-Superpowers updates are somewhat coding-agent dependent, but are often automatic.
+P.L.A.N.A updates are somewhat coding-agent dependent, but are often automatic.
 
 ## License
 
@@ -410,4 +410,4 @@ MIT License - see LICENSE file for details
 
 ## Visual companion telemetry
 
-Because skills and plugins don't provide any feedback to creators, we have no idea how many of you are using Superpowers. By default, the Prime Radiant logo on brainstorming's optional visual companion feature is loaded from our website. It includes the version of Superpowers in use. It does not include any details about your project, prompt, or coding agent. We don't see your clicks or anything about what you're building. This helps us have a rough idea of how many folks are using Superpowers and which version of Superpowers they're using. It's 100% optional. To disable this, set the environment variable `SUPERPOWERS_DISABLE_TELEMETRY` to any true value. Superpowers also honors Claude Code's `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` opt-outs.
+Because skills and plugins don't provide any feedback to creators, we have no idea how many of you are using P.L.A.N.A. By default, the Prime Radiant logo on brainstorming's optional visual companion feature is loaded from our website. It includes the version of P.L.A.N.A in use. It does not include any details about your project, prompt, or coding agent. We don't see your clicks or anything about what you're building. This helps us have a rough idea of how many folks are using P.L.A.N.A and which version of P.L.A.N.A they're using. It's 100% optional. To disable this, set the environment variable `PLANA_DISABLE_TELEMETRY` to any true value. P.L.A.N.A also honors Claude Code's `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` opt-outs.

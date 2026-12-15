@@ -1,11 +1,11 @@
 {
-  "name": "superpowers-dev",
+  "name": "plana-dev",
   "interface": {
-    "displayName": "Superpowers Dev"
+    "displayName": "P.L.A.N.A Dev"
   },
   "plugins": [
     {
-      "name": "superpowers",
+      "name": "plana",
       "source": {
         "source": "url",
         "url": "./"

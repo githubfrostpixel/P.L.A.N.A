@@ -1,6 +1,6 @@
-name: superpowers
+name: P.L.A.N.A
 version: 7.1.0
-description: Superpowers skills and workflow bootstrap for Hermes Agent
+description: P.L.A.N.A skills and workflow bootstrap for Hermes Agent
 author: obra
 provides_hooks:
   - pre_llm_call

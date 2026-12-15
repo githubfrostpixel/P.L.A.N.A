@@ -27,7 +27,7 @@ chose inline to spend less, not to answer "should I continue?" after
 every task. Execute all tasks without stopping.
 
 **Branch guard:** execution commits nothing — the plan's changes stay in
-the working tree and become commits only via superpowers:categorize-changes,
+the working tree and become commits only via P.L.A.N.A:categorize-changes,
 with your human partner's selection. A new branch happens only when your
 human partner asks for one.
 
@@ -45,15 +45,15 @@ stop and ask.
 
 ## When to Use
 
-- You have a plan from superpowers:writing-plans and your human partner
+- You have a plan from P.L.A.N.A:writing-plans and your human partner
   chose inline execution at the handoff.
-- Your harness has no subagent tool (see `../using-superpowers/references/`).
+- Your harness has no subagent tool (see `../using-plana/references/`).
   Never fabricate a dispatch.
 - Tasks are mostly independent.
 
 A fully specified plan makes inline execution transcription plus testing:
 it runs well on a mid-tier session model, and the most capable model earns
-its cost at the final review, dispatched separately. Prefer superpowers:
+its cost at the final review, dispatched separately. Prefer P.L.A.N.A:
 subagent-driven-development when your human partner wants a review gate on
 every task, or when a long plan would run its last tasks on a compacted
 context — inline still works over a long plan, the ledger makes it
@@ -70,7 +70,7 @@ finishing-a-development-branch. Each section below is that flow in full.
 ## Setup
 
 Ensure the work happens in an isolated workspace: use
-superpowers:using-git-worktrees to create or verify one.
+P.L.A.N.A:using-git-worktrees to create or verify one.
 Never start implementation on a main/master branch without your human
 partner's explicit consent.
 
@@ -78,20 +78,20 @@ partner's explicit consent.
 `git branch --show-current`. If it prints `main` or `master` and your
 human partner has not said in so many words to work on main, create a
 branch for this plan before touching any file (a worktree via
-superpowers:using-git-worktrees, or at least
+P.L.A.N.A:using-git-worktrees, or at least
 `git switch -c <plan-file-basename>`), and name it in your final message.
 "Execute the plan", "implement it" and "go ahead" are requests to do the
 work, not consent to put it on main. Branching is the only git state
 change you make on your own: this workflow never commits — the work
 stays in the working tree and becomes commits once, at the end, via
-superpowers:categorize-changes with your human partner's selection.
+P.L.A.N.A:categorize-changes with your human partner's selection.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks the ledger already marks complete.
 Track progress in a ledger file, not only in todos — todos are the live
 view, the ledger the record.
 
-The workspace and ledger are shared with superpowers:subagent-driven-development
+The workspace and ledger are shared with P.L.A.N.A:subagent-driven-development
 — same directory, same format — so a plan can change executors mid-flight
 and the new one resumes from the same ledger.
 
@@ -99,7 +99,7 @@ and the new one resumes from the same ledger.
   `bash ../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` by
   its absolute path, from the working tree you're executing in — it
   prints the plan's git-ignored directory
-  (`<repo-root>/.superpowers/sdd/<plan-basename>/`), home to every
+  (`<repo-root>/.plana/sdd/<plan-basename>/`), home to every
   artifact for THIS plan: ledger, briefs, review packages. Another plan's
   directory is never yours to read or write.
 - Check for this plan's ledger at `<workspace>/progress.md`. If its first
@@ -123,7 +123,7 @@ it. A plan with no reachable spec gets a ledger note saying so —
 rulings made without one are provisional.
 
 **REQUIRED SUB-SKILL (when the plan says `Testing: FULL` or `OTHER:`):**
-load superpowers:test-driven-development before Task 1; it governs every
+load P.L.A.N.A:test-driven-development before Task 1; it governs every
 deliverable test below. When the plan says `Testing: LITE`, do not load
 it — throwaway tests are still allowed as tools — and verify each task
 with the verification the plan's steps name. When it says `Testing:
@@ -164,7 +164,7 @@ verification run.
 
 When the plan says `Testing: FULL` or `OTHER:`, its steps are in RED-GREEN
 order for the deliverable tests; follow them in that order under
-superpowers:test-driven-development, loaded at setup. A test step's code
+P.L.A.N.A:test-driven-development, loaded at setup. A test step's code
 is written first and run first.
 Watching it fail is a step, not a formality — a test that passes before
 the implementation exists is a finding about the test. When the plan says
@@ -179,7 +179,7 @@ Every step that runs a command has an `Expected:` line. Run the command,
 read its output, and compare. Three outcomes:
 
 - **Matches.** Next step.
-- **The code is wrong.** Use superpowers:systematic-debugging. Find the
+- **The code is wrong.** Use P.L.A.N.A:systematic-debugging. Find the
   cause; never patch the symptom to match the step's output.
 - **The plan is wrong** — a step contradicts the spec, an interface from an
   earlier task doesn't match what this task consumes, a command that
@@ -189,7 +189,7 @@ read its output, and compare. Three outcomes:
   ledger.
 
 Never commit during execution: changes stay in the working tree;
-superpowers:categorize-changes sorts and commits them at the end, with
+P.L.A.N.A:categorize-changes sorts and commits them at the end, with
 your human partner's approval. BASE is the commit task-start printed —
 the review range is cut from it, never `HEAD~1`.
 
@@ -207,7 +207,7 @@ in this session — not inferred from the diff looking right:
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
 
-**REQUIRED SUB-SKILL:** superpowers:verification-before-completion governs
+**REQUIRED SUB-SKILL:** P.L.A.N.A:verification-before-completion governs
 the claim. If any item is missing, the task is not complete: finish it.
 
 ### 4. Complete the task
@@ -249,7 +249,7 @@ where to look).
 
 **With a subagent tool:** dispatch the reviewer on the most capable
 available model — the whole-branch review is a judgment task — using
-superpowers:requesting-code-review's
+P.L.A.N.A:requesting-code-review's
 [code-reviewer.md](../requesting-code-review/code-reviewer.md), with the
 package path, the plan and spec paths, the plan's Review Focus section
 verbatim if it has one (the input classes and failure modes the plan's
@@ -315,8 +315,8 @@ this workflow never commits, so the record is your final message (rulings,
 deferrals) and the working tree; both must carry everything first. Sibling
 directories belong to other plans; leave them alone.
 
-Use superpowers:categorize-changes to sort and commit the changes, then
-superpowers:finishing-a-development-branch.
+Use P.L.A.N.A:categorize-changes to sort and commit the changes, then
+P.L.A.N.A:finishing-a-development-branch.
 
 ## Common Rationalizations
 
@@ -328,7 +328,7 @@ superpowers:finishing-a-development-branch.
 | "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
 | "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
 | "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the verification run. |
-| "Committing each task keeps the work safe" | Commits happen once, at the end, through superpowers:categorize-changes with your human partner's approval. Early commits break the ledger's recovery model and hide work from the grouping. |
+| "Committing each task keeps the work safe" | Commits happen once, at the end, through P.L.A.N.A:categorize-changes with your human partner's approval. Early commits break the ledger's recovery model and hide work from the grouping. |
 | "Let me check in before the next task" | They chose inline to spend less. Progress prompts spend their time instead. Only the four stops stop you. |
 | "I read my own diff carefully; the final reviewer is redundant" | Same author, same blind spots. The reviewer is the only fresh context this run buys. |
 | "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |

@@ -157,11 +157,11 @@ EOF
 echo "Codex package archive tests"
 
 metadata_source="$TEST_ROOT/metadata-source"
-archive="$TEST_ROOT/superpowers"
-tar_archive="$TEST_ROOT/superpowers.tar.gz"
+archive="$TEST_ROOT/P.L.A.N.A"
+tar_archive="$TEST_ROOT/P.L.A.N.A.tar.gz"
 extracted="$TEST_ROOT/extracted"
 tar_extracted="$TEST_ROOT/tar-extracted"
-worktree_archive="$TEST_ROOT/superpowers-from-worktree.zip"
+worktree_archive="$TEST_ROOT/P.L.A.N.A-from-worktree.zip"
 linked_worktree="$TEST_ROOT/linked-worktree"
 write_metadata_fixture "$metadata_source"
 
@@ -208,13 +208,13 @@ fi
 extract_archive "$archive" "$extracted"
 
 archive_paths="$(list_archive "$archive" | normalize_archive_paths)"
-unexpected_pattern='(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)'
+unexpected_pattern='(^P.L.A.N.A/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)'
 assert_not_matches "$archive_paths" "$unexpected_pattern" "archive excludes source-only paths"
 assert_contains "$archive_paths" ".codex-plugin/plugin.json" "archive includes Codex manifest"
 assert_contains "$archive_paths" "skills/brainstorming/SKILL.md" "archive includes skills"
 assert_contains "$archive_paths" "skills/brainstorming/agents/openai.yaml" "archive includes OpenAI skill metadata"
 assert_contains "$archive_paths" "assets/app-icon.png" "archive includes app icon"
-assert_contains "$archive_paths" "assets/superpowers-small.svg" "archive includes composer icon"
+assert_contains "$archive_paths" "assets/plana-small.svg" "archive includes composer icon"
 
 assert_packaged_manifest "$archive"
 
@@ -238,7 +238,7 @@ PY
 )"
 assert_equals "$zip_times" "(1980, 1, 1, 0, 0, 0)" "zip archive normalizes entry timestamps"
 
-restrictive_archive="$TEST_ROOT/superpowers-restrictive.zip"
+restrictive_archive="$TEST_ROOT/P.L.A.N.A-restrictive.zip"
 (
   umask 077
   "$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --output "$restrictive_archive" >/dev/null
@@ -281,8 +281,8 @@ assert_equals "$tar_metadata_times" "[0]" "tar.gz archive normalizes entry times
 
 metadata_archive="$TEST_ROOT/metadata-source.tar.gz"
 metadata_zip="$TEST_ROOT/metadata-source.zip"
-archive_from_tar_source="$TEST_ROOT/superpowers-from-tar-source.zip"
-archive_from_zip_source="$TEST_ROOT/superpowers-from-zip-source.zip"
+archive_from_tar_source="$TEST_ROOT/P.L.A.N.A-from-tar-source.zip"
+archive_from_zip_source="$TEST_ROOT/P.L.A.N.A-from-zip-source.zip"
 (
   cd "$metadata_source"
   tar -czf "$metadata_archive" .
