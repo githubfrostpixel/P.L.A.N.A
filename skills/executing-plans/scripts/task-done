@@ -27,9 +27,11 @@ sdd="$(cd "$(dirname "$0")/../../subagent-driven-development/scripts" && pwd)"
 # The repository the workspace and ledger belong to (see sdd-repo); BASE is
 # read there, not in the bare cwd.
 repo=$("${BASH:-bash}" "$sdd/sdd-repo" --with-commit)
-git -C "$repo" rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
+git -C "$repo" rev-parse --verify --quiet "${base}^{commit}" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
 
-dir=$("$sdd/sdd-workspace" "$plan")
+# Invoke via bash rather than direct exec: some extractors (Python zipfile)
+# strip Unix exec bits when unpacking marketplace packages (#2040, #2642).
+dir=$("${BASH:-bash}" "$sdd/sdd-workspace" "$plan")
 log="$dir/task-${n}-tests.log"
 ledger="$dir/progress.md"
 
@@ -52,7 +54,12 @@ if [ "$rc" -ne 0 ]; then
   exit "$rc"
 fi
 
-last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1) || last="(no output)"
+last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1 | tr -d '\r' || true)
+if [ -n "$last" ]; then
+  result="exit 0 — $last (log: task-${n}-tests.log)"
+else
+  result="exit 0 (no output), log: task-${n}-tests.log"
+fi
 [ -f "$ledger" ] || printf '# SDD ledger — plan: %s\n' "$plan" > "$ledger"
 stat=$(git -C "$repo" diff --shortstat "$base")
 stat=${stat# }
@@ -61,6 +68,6 @@ tree="${stat:-no tracked changes vs $base}"
 if [ "${untracked:-0}" -gt 0 ]; then
   tree="$tree, $untracked untracked file(s)"
 fi
-line="Task $n: complete (tree $tree, verify: $cmd → $last)"
+line="Task $n: complete (tree $tree, verify: $cmd → $result)"
 printf '%s\n' "$line" >> "$ledger"
 echo "ledger: $line"

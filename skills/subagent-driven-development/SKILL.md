@@ -53,7 +53,7 @@ digraph when_to_use {
 **vs. Executing Plans (inline):**
 - Fresh subagent per task (no context pollution) instead of one context doing every task
 - Review after each task (spec compliance + code quality) instead of only at the end
-- Costs a fresh context per task and per review; inline costs one context plus one final reviewer. Both run in this session, share the same plan workspace and ledger, and never pause between tasks
+- Costs a fresh context per task and per review; inline costs one context plus one final reviewer. Both share this plan's workspace and ledger and never pause between tasks
 
 ## The Process
 
@@ -63,37 +63,37 @@ digraph process {
 
     subgraph cluster_per_task {
         label="Per Task";
-        "Dispatch implementer subagent (./implementer-prompt.md)" [shape=box];
+        "Dispatch implementer (./implementer-prompt.md)" [shape=box];
         "Implementer asks questions?" [shape=diamond];
         "Answer questions, provide context" [shape=box];
         "Implementer implements, verifies, self-reviews" [shape=box];
-        "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)" [shape=box];
+        "Package diff, dispatch task reviewer (./task-reviewer-prompt.md)" [shape=box];
         "Spec ✅ and quality approved?" [shape=diamond];
-        "Fix loop: read references/fix-loop.md before every round" [shape=box];
-        "Append completion to ledger, mark todo complete" [shape=box];
+        "Fix loop (references/fix-loop.md first)" [shape=box];
+        "Ledger completion, mark todo complete" [shape=box];
     }
 
     "Setup: worktree, ledger check, read plan, pre-flight review" [shape=box];
     "More tasks remain?" [shape=diamond];
-    "Final review and finish: read references/final-review.md" [shape=box];
+    "Final review (references/final-review.md)" [shape=box];
     "Final review clean: delete this plan's workspace" [shape=box];
     "Use superpowers:categorize-changes" [shape=box];
     "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
-    "Setup: worktree, ledger check, read plan, pre-flight review" -> "Dispatch implementer subagent (./implementer-prompt.md)";
-    "Dispatch implementer subagent (./implementer-prompt.md)" -> "Implementer asks questions?";
+    "Setup: worktree, ledger check, read plan, pre-flight review" -> "Dispatch implementer (./implementer-prompt.md)";
+    "Dispatch implementer (./implementer-prompt.md)" -> "Implementer asks questions?";
     "Implementer asks questions?" -> "Answer questions, provide context" [label="yes"];
     "Answer questions, provide context" -> "Implementer implements, verifies, self-reviews";
     "Implementer asks questions?" -> "Implementer implements, verifies, self-reviews" [label="no"];
-    "Implementer implements, verifies, self-reviews" -> "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)";
-    "Generate review package, dispatch task reviewer (./task-reviewer-prompt.md)" -> "Spec ✅ and quality approved?";
-    "Spec ✅ and quality approved?" -> "Append completion to ledger, mark todo complete" [label="yes"];
-    "Spec ✅ and quality approved?" -> "Fix loop: read references/fix-loop.md before every round" [label="no"];
-    "Fix loop: read references/fix-loop.md before every round" -> "Append completion to ledger, mark todo complete" [label="addressed, or parked at the cap"];
-    "Append completion to ledger, mark todo complete" -> "More tasks remain?";
-    "More tasks remain?" -> "Dispatch implementer subagent (./implementer-prompt.md)" [label="yes"];
-    "More tasks remain?" -> "Final review and finish: read references/final-review.md" [label="no"];
-    "Final review and finish: read references/final-review.md" -> "Final review clean: delete this plan's workspace";
+    "Implementer implements, verifies, self-reviews" -> "Package diff, dispatch task reviewer (./task-reviewer-prompt.md)";
+    "Package diff, dispatch task reviewer (./task-reviewer-prompt.md)" -> "Spec ✅ and quality approved?";
+    "Spec ✅ and quality approved?" -> "Ledger completion, mark todo complete" [label="yes"];
+    "Spec ✅ and quality approved?" -> "Fix loop (references/fix-loop.md first)" [label="no"];
+    "Fix loop (references/fix-loop.md first)" -> "Ledger completion, mark todo complete" [label="addressed or parked"];
+    "Ledger completion, mark todo complete" -> "More tasks remain?";
+    "More tasks remain?" -> "Dispatch implementer (./implementer-prompt.md)" [label="yes"];
+    "More tasks remain?" -> "Final review (references/final-review.md)" [label="no"];
+    "Final review (references/final-review.md)" -> "Final review clean: delete this plan's workspace";
     "Final review clean: delete this plan's workspace" -> "Use superpowers:categorize-changes";
     "Use superpowers:categorize-changes" -> "Use superpowers:finishing-a-development-branch";
 }
@@ -105,6 +105,9 @@ Ensure the work happens in an isolated workspace: use
 superpowers:using-git-worktrees to create one or verify the existing one.
 Never start implementation on a main/master branch without your human
 partner's explicit consent.
+
+Before you dispatch Task 1, read
+[references/branch-guard.md](references/branch-guard.md) and follow it.
 
 Conversation memory does not survive compaction. In real sessions,
 controllers that lost their place have re-dispatched entire completed task
@@ -204,7 +207,8 @@ and fix-round diffs need it. Nothing commits, so BASE never moves.
 
 - **Task brief:** before dispatching an implementer, run this skill's
   `bash scripts/task-brief PLAN_FILE N` by its absolute path, from the
-  working tree you're executing in — it extracts the task's full text to a
+  working tree you're executing in — it writes the plan header (whose
+  Global Constraints bind every task) and the task's full text to a
   uniquely named file and prints the path. Compose the dispatch so the
   brief stays the single source of
   requirements. Your dispatch should contain: (1) one line on where this
@@ -268,7 +272,8 @@ are both required. Self-review never replaces it.
   files are absent from the diff; name them for direct Read). The output
   never enters your own context, and the reviewer sees the status, stat
   summary, and full diff with context in one Read call. Use the BASE you
-  recorded before dispatching the implementer. Never dispatch a task
+  recorded before dispatching the implementer — never `HEAD~1`, which
+  silently truncates multi-commit tasks. Never dispatch a task
   reviewer without a diff file.
 - **Reviewer inputs:** the task reviewer gets three paths — the same brief
   file, the report file, and the review package — plus the global

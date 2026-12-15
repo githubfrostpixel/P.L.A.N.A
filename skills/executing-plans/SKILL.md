@@ -26,6 +26,11 @@ tool calls — the ledger and tool results carry the record.
 chose inline to spend less, not to answer "should I continue?" after
 every task. Execute all tasks without stopping.
 
+**Branch guard:** execution commits nothing — the plan's changes stay in
+the working tree and become commits only via superpowers:categorize-changes,
+with your human partner's selection. A new branch happens only when your
+human partner asks for one.
+
 **Rulings, not stalls.** Conflicts, ambiguities, plan defects — decide.
 The spec is the binding authority, the plan its argument, your
 judgment settles what neither answers. Record every decision as
@@ -56,45 +61,11 @@ recoverable, but the last tasks get the least of you.
 
 ## The Process
 
-```dot
-digraph process {
-    rankdir=TB;
-
-    subgraph cluster_per_task {
-        label="Per Task";
-        "task-start: brief + BASE; read the brief" [shape=box];
-        "Work the steps in order: verify every step, read every output" [shape=box];
-        "Step output matches plan's Expected?" [shape=diamond];
-        "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [shape=box];
-        "Completion contract met?" [shape=diamond];
-        "task-done: run verification, ledger the result; mark todo complete" [shape=box];
-    }
-
-    "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" [shape=box];
-    "More tasks remain?" [shape=diamond];
-    "Final whole-branch review (fresh reviewer if you have one)" [shape=box];
-    "Re-grade, then: Critical/Important → ONE fix pass, each fix verified; Minor → ledger" [shape=box];
-    "Final review clean: delete this plan's workspace" [shape=box];
-    "Use superpowers:categorize-changes" [shape=box];
-    "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
-
-    "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
-    "task-start: brief + BASE; read the brief" -> "Work the steps in order: verify every step, read every output";
-    "Work the steps in order: verify every step, read every output" -> "Step output matches plan's Expected?";
-    "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
-    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: verify every step, read every output";
-    "Step output matches plan's Expected?" -> "Completion contract met?" [label="yes"];
-    "Completion contract met?" -> "Work the steps in order: verify every step, read every output" [label="no - finish the task"];
-    "Completion contract met?" -> "task-done: run verification, ledger the result; mark todo complete" [label="yes"];
-    "task-done: run verification, ledger the result; mark todo complete" -> "More tasks remain?";
-    "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
-    "More tasks remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
-    "Final whole-branch review (fresh reviewer if you have one)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix verified; Minor → ledger";
-    "Re-grade, then: Critical/Important → ONE fix pass, each fix verified; Minor → ledger" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use superpowers:categorize-changes";
-    "Use superpowers:categorize-changes" -> "Use superpowers:finishing-a-development-branch";
-}
-```
+The flow is linear: per task — take the task (brief + BASE), work the
+steps in order verifying every output, rule on plan defects, complete via
+`task-done` — then the final whole-branch review, one verified fix pass
+for Critical/Important findings, workspace cleanup, categorize-changes,
+finishing-a-development-branch. Each section below is that flow in full.
 
 ## Setup
 
@@ -102,6 +73,16 @@ Ensure the work happens in an isolated workspace: use
 superpowers:using-git-worktrees to create or verify one.
 Never start implementation on a main/master branch without your human
 partner's explicit consent.
+
+**Branch before your first edit.** Run `git branch --show-current`. If it
+prints `main` or `master`, create a branch for this plan before touching
+any file (a worktree via superpowers:using-git-worktrees, or at least
+`git switch -c <plan-file-basename>`), and make every commit there. This
+is not a stop: it needs no permission, so do it and keep going. Commit on
+main only when your human partner has said in so many words to work on
+main. "Execute the plan", "implement it" and "go ahead" are requests to do
+the work, not consent to put it on main. Name the branch in your final
+message.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks the ledger already marks complete.
@@ -113,8 +94,8 @@ The workspace and ledger are shared with superpowers:subagent-driven-development
 and the new one resumes from the same ledger.
 
 - Each plan owns a workspace: at skill start, run
-  `../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` by its
-  absolute path, from the working tree you're executing in — it
+  `bash ../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` by
+  its absolute path, from the working tree you're executing in — it
   prints the plan's git-ignored directory
   (`<repo-root>/.superpowers/sdd/<plan-basename>/`), home to every
   artifact for THIS plan: ledger, briefs, review packages. Another plan's
@@ -165,8 +146,8 @@ file and read its tail; read a brief, not the whole plan.
 
 ### 1. Take the task
 
-- Run this skill's `scripts/task-start PLAN_FILE N` by its absolute path,
-  from the working tree you're executing in. It prints the brief
+- Run this skill's `bash scripts/task-start PLAN_FILE N` by its absolute
+  path, from the working tree you're executing in. It prints the brief
   path and BASE (the commit the task's range is cut from) in one call.
   Read the brief for every task, including ones you remember from setup:
   what you remember is a summary, the brief has the exact values,
@@ -219,7 +200,8 @@ in this session — not inferred from the diff looking right:
   output — the brief's tests when deliverable, its build/compile command
   otherwise.
 - The final verification run for the task passed — `task-done` is that
-  run, and it writes the command and result into the ledger line.
+  run, and it writes the command, exit status, summary line, and log
+  filename into the ledger line.
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
 
@@ -247,6 +229,13 @@ ledger `Task <N>: throwaway tests deleted (<files or none>)`. `Testing:
 NONE` leaves nothing to delete; skip this.
 
 ## Final Review
+
+Before the review package, finish the plan's closing sections. The last
+task's brief ends at the first plan-level heading after it (`task-brief`
+names it), so nothing from there on is in any brief. Read those sections
+and run every check they name, comparing each `Expected:` line; fix any
+failure like a failing step before building the package. Plan-authoring
+notes (self-review, execution handoff) are not steps.
 
 Run `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE WORKTREE`
 by its absolute path, from the working tree you're executing in (MERGE_BASE = the commit the branch started from, e.g.
@@ -331,6 +320,7 @@ superpowers:finishing-a-development-branch.
 
 | Excuse | Reality |
 |--------|---------|
+| "They said implement it, and the repo is on main, so main is fine" | The request is to do the work, not where to put it. Branch first; they merge when they're ready. |
 | "I remember what Task N says" | You remember a summary. The brief has the exact values. Read it. |
 | "The plan's code is right, skip watching the test fail" | A test you never saw fail proves nothing. It is one step. Run it. |
 | "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |

@@ -257,7 +257,7 @@ For local development, run Pi with this checkout loaded as a temporary package:
 pi -e /path/to/superpowers
 ```
 
-The Pi package loads the Superpowers skills and a small extension that injects the `using-superpowers` bootstrap at session startup and again after compaction. Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
+The Pi package loads the Superpowers skills and a small extension that injects the `using-superpowers` bootstrap into every provider request (including after compaction). Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
 
 ### Qwen Code
 
@@ -289,7 +289,7 @@ turn loses the bootstrap — start a fresh session if skills stop triggering.
 
 ### Muse
 
-Superpowers is available as a native Muse plugin — same repo, same skills, all harnesses. The `using-superpowers` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Codex, Cursor, Gemini, Pi, and the rest — no per-session opt-in.
+Superpowers is available as a native Muse plugin — same repo, same skills, all harnesses. The `using-superpowers` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Cursor, and the other hook-based harnesses — no per-session opt-in.
 
 - Install from a local checkout:
 
@@ -318,15 +318,15 @@ Restart any active Muse sessions after installing so the `SessionStart` hook tak
 
 1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it, then plays its understanding back for correction — including whether you want test cases written for this. Small changes get agreed in chat; projects get a written design document a builder could plan from.
 
-2. **using-git-worktrees** - Activates after design approval. Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
+2. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks. Every task has exact file paths and verification steps — tests when the testing decision asks for them, build/compile verification otherwise. Plans never commit: changes stay in the working tree.
 
-3. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps — tests when you asked for them, build/compile verification when you didn't. Plans never commit: changes stay in the working tree.
+3. **using-git-worktrees** - Activates at execution start (after plan approval). Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
 
 4. **subagent-driven-development** or **executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest). Neither ever commits during execution.
 
 5. **test-driven-development** - Activates during implementation, scoped by the testing decision from brainstorming. `FULL` keeps the original RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass — tests are deliverables. `OTHER:` means you named the tests ("add a test for: if A do B") — those stay, any extra test the agents write while developing is throwaway and deleted when its task completes. `LITE` (the default when you opt out) allows tests as development tools — all deleted when their task completes; tasks verify with the build/compile command. `NONE` writes no test files at all — tasks verify with the build/compile command, or a smoke check for interpreted projects.
 
-6. **requesting-code-review** - Activates between tasks. Reviews against plan, reports issues by severity. Critical issues block progress.
+6. **requesting-code-review** - Activates on whole branches, milestones, or before merging. Reviews against plan, reports issues by severity. Critical issues block progress.
 
 7. **categorize-changes** - Activates when work is done with changes uncommitted. Proposes how the changes group into categories (feat/fix/refactor/docs/...), you confirm or reshape the grouping and pick which categories to commit — a subset is fine — and only then are commits created, one per selected category.
 
@@ -353,7 +353,7 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 ### Skills Library
 
 **Testing**
-- **test-driven-development** - RED-GREEN-REFACTOR cycle, used when the design says `Testing: FULL` or names tests via `Testing: OTHER:` (includes testing anti-patterns reference)
+- **test-driven-development** - RED-GREEN-REFACTOR cycle, used when the design says `Testing: FULL` or names tests via `Testing: OTHER:` (includes `writing-good-tests.md` and testing anti-patterns references)
 
 **Debugging**
 - **systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
@@ -370,7 +370,7 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 - **using-git-worktrees** - Parallel development branches
 - **categorize-changes** - Group uncommitted changes into categories; you confirm the grouping, pick which categories to commit, and only those get committed
 - **finishing-a-development-branch** - Merge/PR decision workflow
-- **subagent-driven-development** - Fast iteration with two-stage review (spec compliance, then code quality)
+- **subagent-driven-development** - Fast iteration with single-pass task review (spec compliance + code quality)
 
 **Meta**
 - **writing-skills** - Create new skills following best practices (includes testing methodology)
@@ -396,7 +396,7 @@ The general contribution process for Superpowers is below. Keep in mind that we 
 4. Follow the `writing-skills` skill for creating and testing new and modified skills
 5. Submit a PR, filling in every section of the pull request template, including the summary a human writes in their own words.
 
-Skill-behavior tests use the drill eval harness from [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
+Skill-behavior tests use the Quorum eval harness from [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
 
 See `skills/writing-skills/SKILL.md` for the complete guide.
 
