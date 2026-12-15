@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when implementing a feature or bugfix whose plan or design says Testing yes, before writing implementation code - when the recorded decision is Testing no, verify with the build/compile command instead and do not load this skill
+description: Use when implementing a feature or bugfix whose plan or design says Testing FULL, or builds a test the OTHER list names, before writing implementation code - when the recorded decision is Testing LITE or NONE, verify with the build/compile or smoke check instead and do not load this skill
 ---
 
 # Test-Driven Development (TDD)
@@ -15,25 +15,31 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 ## When to Use
 
-**When the plan or design says `Testing: yes`:**
+**When the plan or design says `Testing: FULL`:**
 - New features
 - Bug fixes
 - Refactoring
 - Behavior changes
 
-**When it says `Testing: keep <named tests>`:** this skill governs the
-named tests — they are deliverables, built RED-GREEN in the task that
-owns them, and they stay when the work is done. Tests beyond the keep
+**When it says `Testing: OTHER:` with named tests:** this skill governs
+the named tests — they are deliverables, built RED-GREEN in the task that
+owns them, and they stay when the work is done. Tests beyond the OTHER
 list are throwaway development tools (see below), not deliverables, and
 are exempt from this skill's permanence rules.
 
-**When it says `Testing: no`:** no tests stay. You may still write
+**When it says `Testing: LITE`:** no tests stay. You may still write
 throwaway tests to develop and verify your work — but they are tools,
 not deliverables: they are deleted when their task completes. Verify
 each change for the record with the build/compile command — plus lint or
 typecheck where the project has them — and read the output. The decision
 was recorded in the design doc and carried into the plan; it is not yours
 to relitigate task by task.
+
+**When it says `Testing: NONE`:** do not load this skill. No test files
+exist — not even throwaway ones. Implement, then verify each change for
+the record: run the build/compile command, and when the project has no
+compile, run a smoke check (the entry point or an import with sample
+input). Read the output. The decision is not yours to relitigate.
 
 **Exceptions (ask your human partner):**
 - Throwaway prototypes
@@ -309,7 +315,7 @@ Extract validation for multiple fields if needed.
 
 ## Verification Checklist
 
-For deliverable tests — `Testing: yes`, or a test the keep list names.
+For deliverable tests — `Testing: FULL`, or a test the OTHER list names.
 Before marking work complete:
 
 - [ ] Every new function/method has a test

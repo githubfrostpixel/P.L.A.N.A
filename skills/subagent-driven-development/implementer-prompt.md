@@ -33,11 +33,13 @@ Subagent (general-purpose):
 
     Once you're clear on requirements:
     1. Implement exactly what the task specifies
-    2. Tests: when the task says Testing: yes, or builds a test the plan's
-       keep list names, follow TDD — that test is a deliverable and stays.
-       Otherwise you may write throwaway tests to develop and verify your
-       work, but anything not in the keep list is deleted after this task
-       completes — keep them in test files, never inline in production code
+    2. Tests: when the task says Testing: FULL, or builds a test the plan's
+       OTHER list names, follow TDD — that test is a deliverable and stays.
+       When the task says Testing: NONE, write no test files. Otherwise
+       (Testing: LITE) you may write throwaway tests to develop and verify
+       your work, but anything not in the OTHER list is deleted after this
+       task completes — keep them in test files, never inline in production
+       code
     3. Verify implementation works
     4. Leave the changes in the working tree — never commit; commits happen once, at the end
     5. Self-review (see below)
@@ -140,7 +142,7 @@ Subagent (general-purpose):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
     - Files changed
-    - Test files created, each marked keep (the plan's keep list names it)
+    - Test files created, each marked keep (the plan's OTHER list names it)
       or throwaway (the controller deletes it after this task completes)
     - Self-review findings (if any)
     - Any issues or concerns
@@ -150,9 +152,9 @@ Subagent (general-purpose):
     - **Status:** DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
     - Files changed (paths — you never commit; the controller's
       categorize-changes skill sorts and commits at the end)
-    - Test files created (keep or throwaway)
+    - Test files created (deliverable or throwaway)
     - One-line verification summary (e.g. "14/14 passing, output pristine"
-      or "build passes, no warnings")
+      or "build/smoke check passes, no warnings")
     - Your concerns, if any
     - The report file path
 

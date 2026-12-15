@@ -80,19 +80,27 @@ Skip any step = lying, not verifying
 ```
 
 **Regression tests (TDD Red-Green) — when the plan or design says
-`Testing: yes`:**
+`Testing: FULL` (or a test the OTHER list names):**
 ```
 ✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
 ❌ "I've written a regression test" (without red-green verification)
 ```
 
-**When the decision is `Testing: no` (or a test is throwaway):**
+**When the decision is `Testing: LITE` (or a test is throwaway):**
 ```
 ✅ [Run the build/compile/typecheck command] [See: exit 0] "Build passes"
 ✅ Throwaway test: watched fail → pass → evidence in the report/ledger →
    file deleted when the task records
 ❌ Claiming "tests cover it" for a throwaway test that is gone, without
    the recorded evidence
+```
+
+**When the decision is `Testing: NONE`:**
+```
+✅ [Run the build/compile/typecheck command] [See: exit 0] "Build passes"
+✅ No compile: [Run the smoke check — entry point or import with sample
+   input] [See: expected output] "Smoke check passes"
+❌ Writing any test file the design declined
 ```
 
 **Build:**

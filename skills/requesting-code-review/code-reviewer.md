@@ -90,8 +90,8 @@ Subagent (general-purpose):
     - Security concerns?
     - Integrates cleanly with surrounding code?
 
-    **Testing (when the work included tests; when the plan says Testing: no,
-    judge the build/compile verification instead):**
+    **Testing (when the work included tests; when the plan says Testing:
+    NONE, judge the build/compile or smoke-check verification instead):**
     - Tests verify real behavior, not mocks?
     - Edge cases covered?
     - Integration tests where they matter?

@@ -45,11 +45,13 @@ independently verifiable deliverable.
 
 **Each step is one action with a checkable result:**
 - "Write the failing test" - step (only when the test is deliverable:
-  Testing yes, or a test the keep list names)
+  Testing FULL, or a test the OTHER list names)
 - "Run it to make sure it fails" - step (same condition)
 - "Implement the minimal code to make the test pass" - step
 - "Run the tests and make sure they pass" - step (same condition;
-  otherwise, "Run the build/compile and confirm it passes" - step)
+  otherwise, "Run the build/compile and confirm it passes" - step;
+  when there is no compile, "Run the smoke check and confirm it
+  passes" - step)
 - "Leave the changes in the working tree" - a plan never carries a commit
   step: superpowers:categorize-changes groups and commits at the end,
   with your human partner's approval
@@ -73,15 +75,17 @@ independently verifiable deliverable.
 argues from the spec, so the spec travels with it; executors read both]
 
 **Testing:** [carried verbatim from the spec's testing decision —
-`yes`, `no`, or `keep` with the named tests listed and the behavior each
-pins. When yes, tasks carry RED-GREEN test steps and the tests stay as
-deliverables. When keep, the named tests are deliverables with RED-GREEN
-steps in the task that builds them; any other test the implementer writes
-is throwaway and is deleted when its task completes. When no, no tests
-stay; each task ends with a verification step that runs the project's
-build/compile/typecheck command and names the output that means it
-passed, and throwaway tests used along the way are deleted with the
-task.]
+`FULL`, `LITE`, `NONE`, or `OTHER:` with the named tests listed and the
+behavior each pins. When FULL, tasks carry RED-GREEN test steps and the
+tests stay as deliverables. When OTHER, the named tests are deliverables
+with RED-GREEN steps in the task that builds them; any other test the
+implementer writes is throwaway and is deleted when its task completes.
+When LITE, no test stays; each task ends with a verification step, and
+throwaway tests used along the way are deleted with the task. When NONE,
+no test files exist at all; each task ends with a verification step that
+runs the project's build/compile/typecheck command — or a smoke check
+(run the entry point or an import with sample input) when there is no
+compile — and names the output that means it passed.]
 
 ## Global Constraints
 
@@ -108,12 +112,13 @@ owns the code, in that task's own step style.]
 
 ## Task Structure
 
-The template below shows a Testing-yes task. When Testing is no, drop the
-test steps (Steps 1, 2, and 4 as shown) and the Test file entry; Step 3
-stays, and Step 4 becomes the build/compile verification. When Testing is
-keep, a task that builds a named test carries that test's RED-GREEN steps
-exactly as deliverables; tests beyond the keep list never appear as plan
-steps. Either way there is no commit step — the implementer leaves changes
+The template below shows a Testing-FULL task. When Testing is LITE or
+NONE, drop the test steps (Steps 1, 2, and 4 as shown) and the Test file
+entry; Step 3 stays, and Step 4 becomes the build/compile verification —
+the smoke check when there is no compile. When Testing is OTHER, a task
+that builds a named test carries that test's RED-GREEN steps exactly as
+deliverables; tests beyond the OTHER list never appear as plan steps.
+Either way there is no commit step — the implementer leaves changes
 in the working tree.
 
 ````markdown
@@ -169,8 +174,9 @@ of step carries what makes it unambiguous and nothing more:
   writes the body. A body appears only for an algorithm the signature and
   tests do not determine, or for exact copy the spec fixes.
 - **A verification step:** the command to run and the output that means it
-  passed. A test command when tests are deliverable (Testing yes, or a
-  keep-list test); the build/compile/typecheck command otherwise.
+  passed. A test command when tests are deliverable (Testing FULL, or a
+  test the OTHER list names); the build/compile/typecheck command — or
+  the smoke check when there is no compile — otherwise.
 - **A reference to another task:** that task's Interfaces block says what
   to use; the plan does not repeat that task's code.
 

@@ -138,14 +138,16 @@ out as questions:
 - prior art: what they've seen elsewhere, loved or hated
 - current state: what exists now, what they've tried
 - the details they care about
-- testing. Three outcomes: they want tests, plain and simple
-  (`Testing: yes`); they don't (`Testing: no` — and then what verifies
-  the work instead: the build/compile command passing, lint clean, a
-  manual run); or they name specific tests ("add a test for: if A do
-  B") — `Testing: keep`, with each named test and the behavior it pins
-  written out verbatim. Extra tests beyond what they named are still
-  welcome during the build as throwaway verification, but only the
-  named ones remain when the work is done.
+- testing. Four outcomes: full TDD, tests as deliverables (`Testing:
+  FULL`); tests welcome during the build but removed afterward — the
+  default (`Testing: LITE`); no test files at all (`Testing: NONE` —
+  and then what verifies the work instead: the build/compile command
+  passing, or for interpreted projects a smoke check — run the entry
+  point or an import with sample input); or they direct the tests
+  themselves ("add a test for: if A do B") — `Testing: OTHER:`, with
+  each named test and the behavior it pins written out verbatim.
+  Named tests stay as deliverables; anything extra the build produces
+  as a test is throwaway and removed when its task completes.
 
 **Make every question specific** to their project and what they've told
 you. Ask Socratically, the way a sharp colleague would: build each
@@ -245,15 +247,17 @@ from without going back to your human partner. Cover:
 - approaches (above)
 - the parts of the how they decided, as they decided them
 - the testing decision, stated as a line the plan can carry verbatim:
-  `Testing: yes` when test cases get written and stay as deliverables;
-  `Testing: keep <named tests>` when they named specific tests — list
-  each one and the behavior it pins, and note that anything else the
-  build produces as a test is throwaway and removed when its task
-  completes; `Testing: no` when no tests remain, what verifies the work
-  instead (the build/compile command, lint, a manual check), and that
-  throwaway tests used during the build are removed after their task.
-  If they opted out of the questions, decide this yourself, default to
-  no, and mark it as your call.
+  `Testing: FULL` when test cases get written and stay as deliverables;
+  `Testing: LITE` — the default — when tests may be written and run as
+  tools during the build but are removed when their task completes;
+  `Testing: NONE` when no test files exist at all, and what verifies
+  the work instead (the build/compile command, or for interpreted
+  projects a smoke check: run the entry point or an import with sample
+  input and record the result); or `Testing: OTHER:` followed by each
+  named test and the behavior it pins, with a note that anything
+  beyond the named tests is throwaway and removed when its task
+  completes. If they opted out of the questions, decide this yourself,
+  default to LITE, and mark it as your call.
 - what's left to the builder
 
 For a small change, the short design covers the same points in a line

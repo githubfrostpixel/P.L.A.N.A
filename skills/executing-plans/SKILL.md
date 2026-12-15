@@ -10,25 +10,24 @@ subagent per task, no reviewer per task. One fresh-context review of the
 whole branch at the end.
 
 **Why inline:** Subagent-driven development pays for a fresh implementer
-and reviewer per task, each re-reading the codebase from zero. Inline
-execution pays for one context (yours) plus one reviewer at the end. What
-it gives up is a fresh context per task and a second pair of eyes per
-task. This skill keeps what those two things bought, by other means: the
-brief is the spec, the ledger is your memory, the plan's verification —
-TDD when tests are deliverable, the build command when not — is the
-per-task gate, and the final reviewer is the second pair of eyes.
+and reviewer per task. Inline pays for one context (yours) plus one
+reviewer at the end, giving up a fresh context and a second pair of eyes
+per task. This skill keeps what those bought, by other means: the brief
+is the spec, the ledger your memory, the plan's verification — TDD when
+tests are deliverable, the build command when not — the per-task gate,
+and the final reviewer the second pair of eyes.
 
 **Core principle:** The plan already did the thinking. Execute it exactly,
 prove each step with the verification the plan names, and leave a record
-that survives your own forgetting. Between tool calls, narrate at most one
-short line — the ledger and the tool results carry the record.
+that survives your own forgetting. Narrate at most one short line between
+tool calls — the ledger and tool results carry the record.
 
 **Continuous execution:** Do not pause to check in between tasks. They
-chose inline execution to spend less, not to answer "should I continue?"
-after every task. Execute all tasks without stopping.
+chose inline to spend less, not to answer "should I continue?" after
+every task. Execute all tasks without stopping.
 
-**Rulings, not stalls.** Conflicts, ambiguities, plan defects — decide them.
-The spec is the binding authority, the plan is its argument, your
+**Rulings, not stalls.** Conflicts, ambiguities, plan defects — decide.
+The spec is the binding authority, the plan its argument, your
 judgment settles what neither answers. Record every decision as
 `Ruling: <what you decided> — <why> — <what it costs if wrong>`, and keep
 going. Deviating without a ledgered ruling is a decision made in secret.
@@ -43,21 +42,17 @@ stop and ask.
 
 - You have a plan from superpowers:writing-plans and your human partner
   chose inline execution at the handoff.
-- Your harness has no subagent tool (see the per-platform references in
-  `../using-superpowers/references/`). Never fabricate a dispatch.
-- Tasks are mostly independent — the same precondition as
-  superpowers:subagent-driven-development.
+- Your harness has no subagent tool (see `../using-superpowers/references/`).
+  Never fabricate a dispatch.
+- Tasks are mostly independent.
 
 A fully specified plan makes inline execution transcription plus testing:
-it runs well on a mid-tier session model, and the one place the most
-capable model earns its cost is the final review, dispatched separately.
-Tell your human partner so when they choose inline.
-
-Prefer superpowers:subagent-driven-development when your human partner
-wants a review gate on every task, or when the plan is long enough that
-its later tasks would run on a compacted context. Inline execution over a
-long plan still works — the ledger makes it recoverable — but the last
-tasks get the least of you.
+it runs well on a mid-tier session model, and the most capable model earns
+its cost at the final review, dispatched separately. Prefer superpowers:
+subagent-driven-development when your human partner wants a review gate on
+every task, or when a long plan would run its last tasks on a compacted
+context — inline still works over a long plan, the ledger makes it
+recoverable, but the last tasks get the least of you.
 
 ## The Process
 
@@ -104,14 +99,14 @@ digraph process {
 ## Setup
 
 Ensure the work happens in an isolated workspace: use
-superpowers:using-git-worktrees to create one or verify the existing one.
+superpowers:using-git-worktrees to create or verify one.
 Never start implementation on a main/master branch without your human
 partner's explicit consent.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks the ledger already marks complete.
-Track progress in a ledger file, not only in todos. Harness todos
-are a live view; the ledger is the record.
+Track progress in a ledger file, not only in todos — todos are the live
+view, the ledger the record.
 
 The workspace and ledger are shared with superpowers:subagent-driven-development
 — same directory, same format — so a plan can change executors mid-flight
@@ -144,11 +139,13 @@ authority the plan argues from; conflicts inside the plan resolve against
 it. A plan with no reachable spec gets a ledger note saying so —
 rulings made without one are provisional.
 
-**REQUIRED SUB-SKILL (when the plan says `Testing: yes` or `keep`):** load
-superpowers:test-driven-development before Task 1; it governs every
-deliverable test below. When the plan says `Testing: no`, do not load it
-— throwaway tests are still allowed as tools — and verify each task with
-the build/compile verification the plan's steps name.
+**REQUIRED SUB-SKILL (when the plan says `Testing: FULL` or `OTHER:`):**
+load superpowers:test-driven-development before Task 1; it governs every
+deliverable test below. When the plan says `Testing: LITE`, do not load
+it — throwaway tests are still allowed as tools — and verify each task
+with the verification the plan's steps name. When it says `Testing:
+NONE`, do not load it and write no test files: verify each task with the
+build/compile verification, or the smoke check when there is no compile.
 
 Before Task 1, scan the plan for conflicts between tasks. The plan's
 Interfaces blocks tell you where to look: for every task that consumes
@@ -182,16 +179,18 @@ verification run.
 
 ### 2. Work the steps
 
-When the plan says `Testing: yes` or `keep`, its steps are in RED-GREEN
+When the plan says `Testing: FULL` or `OTHER:`, its steps are in RED-GREEN
 order for the deliverable tests; follow them in that order under
 superpowers:test-driven-development, loaded at setup. A test step's code
 is written first and run first.
 Watching it fail is a step, not a formality — a test that passes before
 the implementation exists is a finding about the test. When the plan says
-`Testing: no` or `keep`, follow the steps as written: implementation,
-then the build/compile verification. Tests beyond the keep list are
-throwaway tools — deleted when the task records — so keep them in test
-files, never inline in production code.
+`Testing: LITE`, follow the steps as written: implementation, then the
+verification. Tests beyond the OTHER list are throwaway tools — deleted
+when the task records — so keep them in test files, never inline in
+production code. When it says `Testing: NONE`, the same steps with no
+test files: implementation, then the build/compile or smoke-check
+verification.
 
 Every step that runs a command has an `Expected:` line. Run the command,
 read its output, and compare. Three outcomes:
@@ -242,9 +241,10 @@ The tree stat is the working tree against BASE, cumulative across tasks
 (nothing commits, so BASE never moves); each task's scope lives in its
 brief and report. A failing run records nothing; the task is not
 complete. When it records, mark the todo complete and take the next task.
-Then, when the plan's Testing is not plain `yes`, delete the task's test
-files the keep list does not name — never a pre-existing test — and
-ledger `Task <N>: throwaway tests deleted (<files or none>)`.
+Then, when the plan's Testing is `LITE` or `OTHER:`, delete the task's
+test files the OTHER list does not name — never a pre-existing test — and
+ledger `Task <N>: throwaway tests deleted (<files or none>)`. `Testing:
+NONE` leaves nothing to delete; skip this.
 
 ## Final Review
 
@@ -298,7 +298,7 @@ Fix the Critical and Important findings yourself — you are the
 implementer here — in ONE pass. Each fix is verified by the plan's own
 standard, not by a second reviewer: deliverable tests mean write the
 reproducing test, watch it fail, make it pass, run the whole suite;
-otherwise confirm the build/compile command passes. Record each
+otherwise confirm the plan's verification passes. Record each
 as `Final: fixed <finding> — <test name RED→GREEN | build verified>,
 suite/verify <N>/<N>`. A fix with no failing test behind it (when tests
 are in scope) is not verified; a verification not green after the pass
@@ -344,4 +344,4 @@ superpowers:finishing-a-development-branch.
 | "The reviewer said Minor, so it's Minor" | The label graded the spec's silence. Grade what the person gets. Re-grade, then gate. |
 | "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Without it you have a diff and a hope. |
 | "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run your partner did not ask for. Ledger them; your partner decides. |
-| "I'll keep the throwaway test, it's useful" | Only the plan's keep list (and plain `Testing: yes`) keeps tests. Ledger a proposal; your human partner decides. |
+| "I'll keep the throwaway test, it's useful" | Only the plan's OTHER list (and plain `Testing: FULL`) keeps tests. Ledger a proposal; your human partner decides. |

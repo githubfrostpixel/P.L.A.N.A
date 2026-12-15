@@ -175,10 +175,12 @@ You MUST complete each phase before proceeding to the next.
    - One-off test script if no framework
    - MUST have before fixing
    - Use the `superpowers:test-driven-development` skill for writing proper failing tests
-   - When the project's design says `Testing: no`, the reproduction is the
-     means the design named instead: demonstrate the failure with the
+   - When the project's design says `Testing: NONE`, the reproduction is
+     the means the design named instead: demonstrate the failure with the
      build/compile command or a manual run, and verify the fix the same
-     way. Do not create test files the design declined.
+     way. Do not create test files the design declined. Under `Testing:
+     LITE` or `OTHER:`, a throwaway reproducing test is fine — it is
+     deleted when the task records.
 
 2. **Implement Single Fix**
    - Address the root cause identified

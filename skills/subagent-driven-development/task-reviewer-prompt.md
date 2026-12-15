@@ -78,11 +78,12 @@ Subagent (general-purpose):
 
     ## Tests
 
-    When the plan says Testing: yes, the implementer already ran the tests
+    When the plan says Testing: FULL, the implementer already ran the tests
     and reported results with TDD evidence for exactly this code. When
-    Testing is keep or no, tests beyond the plan's keep list are throwaway
-    — the controller deletes them after this task completes; that deletion
-    is planned, not a finding. Do not
+    Testing is LITE or OTHER, tests beyond the plan's OTHER list are
+    throwaway — the controller deletes them after this task completes; that
+    deletion is planned, not a finding. When Testing is NONE, judge the
+    build/compile or smoke-check verification instead. Do not
     re-run the suite to confirm their report. Run a test only when reading
     the code raises a specific doubt
     that no existing run answers — and then a focused test, never a
@@ -130,8 +131,8 @@ Subagent (general-purpose):
     - DRY without premature abstraction?
     - Edge cases handled?
 
-    **Tests (only when the plan says Testing: yes — otherwise judge the
-    build/compile verification the task ran):**
+    **Tests (only when the plan says Testing: FULL or OTHER — otherwise
+    judge the build/compile or smoke-check verification the task ran):**
     - Do the new and changed tests verify real behavior, not mocks?
     - Are the task's edge cases covered?
 

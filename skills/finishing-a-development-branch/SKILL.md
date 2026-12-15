@@ -26,7 +26,8 @@ nothing changed): continue to Step 2.
 
 Run the verification the work used: the project's full test suite
 (`npm test` / `cargo test` / `pytest` / `go test ./...`) when the plan or
-design said `Testing: yes`; the build/compile command when it said no.
+design said `Testing: FULL` or `OTHER:`; the build/compile command — or
+the smoke check — when it said `LITE` or `NONE`.
 
 **If verification fails**, report the failures and stop — the menu comes
 after a green run:

@@ -315,11 +315,11 @@ Restart any active Muse sessions after installing so the `SessionStart` hook tak
 
 4. **subagent-driven-development** or **executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest). Neither ever commits during execution.
 
-5. **test-driven-development** - Activates during implementation, scoped by the testing decision from brainstorming. Plain "yes" keeps the original RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass — tests are deliverables. If you named specific tests ("add a test for: if A do B"), only those stay; any extra test the agents write while developing is throwaway and deleted when its task completes. If you opted out of tests, tasks verify with the build/compile command instead and no tests remain.
+5. **test-driven-development** - Activates during implementation, scoped by the testing decision from brainstorming. `FULL` keeps the original RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass — tests are deliverables. `OTHER:` means you named the tests ("add a test for: if A do B") — those stay, any extra test the agents write while developing is throwaway and deleted when its task completes. `LITE` (the default when you opt out) allows tests as development tools — all deleted when their task completes; tasks verify with the build/compile command. `NONE` writes no test files at all — tasks verify with the build/compile command, or a smoke check for interpreted projects.
 
 6. **requesting-code-review** - Activates between tasks. Reviews against plan, reports issues by severity. Critical issues block progress.
 
-7. **categorize-changes** - Activates when work is done with changes uncommitted. Proposes how the changes group into categories (feat/fix/refactor/docs/...), you confirm or reshape the grouping, and only then are commits created — one per category.
+7. **categorize-changes** - Activates when work is done with changes uncommitted. Proposes how the changes group into categories (feat/fix/refactor/docs/...), you confirm or reshape the grouping and pick which categories to commit — a subset is fine — and only then are commits created, one per selected category.
 
 8. **finishing-a-development-branch** - Activates when the changes are committed. Verifies tests (or build), presents options (merge/PR/keep/discard), cleans up worktree.
 
@@ -344,7 +344,7 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 ### Skills Library
 
 **Testing**
-- **test-driven-development** - RED-GREEN-REFACTOR cycle, used when the design says tests are wanted (includes testing anti-patterns reference)
+- **test-driven-development** - RED-GREEN-REFACTOR cycle, used when the design says `Testing: FULL` or names tests via `Testing: OTHER:` (includes testing anti-patterns reference)
 
 **Debugging**
 - **systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
@@ -359,7 +359,7 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 - **requesting-code-review** - Pre-review checklist
 - **receiving-code-review** - Responding to feedback
 - **using-git-worktrees** - Parallel development branches
-- **categorize-changes** - Group uncommitted changes into categories and commit per category, with your approval
+- **categorize-changes** - Group uncommitted changes into categories; you confirm the grouping, pick which categories to commit, and only those get committed
 - **finishing-a-development-branch** - Merge/PR decision workflow
 - **subagent-driven-development** - Fast iteration with two-stage review (spec compliance, then code quality)
 
@@ -369,8 +369,8 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 
 ## Philosophy
 
-- **Test-Driven Development** - Write tests first, when the design says tests are wanted; the testing decision is made with you during brainstorming and carried through the plan. Name specific tests and only those stay — extra tests written along the way are throwaway and cleaned up when their task completes.
-- **No automatic commits** - The agent never commits on its own; changes are grouped into categories and committed only after you confirm the grouping (categorize-changes)
+- **Test-Driven Development** - Write tests first, when the design says `Testing: FULL`; the testing decision is made with you during brainstorming and carried through the plan: `FULL` (tests as deliverables), `LITE` (the default — tests allowed as tools, deleted when their task completes), `NONE` (no test files; build/compile or smoke-check verification), or `OTHER:` (you name the tests; those stay, extras are throwaway).
+- **No automatic commits** - The agent never commits on its own; changes are grouped into categories and committed only after you confirm the grouping and pick which categories to commit (categorize-changes)
 - **Systematic over ad-hoc** - Process over guessing
 - **Complexity reduction** - Simplicity as primary goal
 - **Evidence over claims** - Verify before declaring success
