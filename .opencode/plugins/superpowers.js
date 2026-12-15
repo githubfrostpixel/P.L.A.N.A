@@ -118,6 +118,38 @@ const _bootstrapCache = new Map(); // mapping -> bootstrap (null = file missing)
 // is not mistaken for the bootstrap.
 const BOOTSTRAP_MARKER = '<EXTREMELY_IMPORTANT>\nYou have superpowers.';
 
+// --- Persona injection ------------------------------------------------------
+//
+// An optional voice persona shipped with the plugin (persona/PLANA.md),
+// appended to the bootstrap part after the closing marker. Riding the same
+// part inherits the bootstrap's already-injected guards, child-session skip,
+// and caching exactly — no second injection site to keep in step across the
+// V1 hook and the three V2 session hooks. A missing file or empty content
+// injects nothing (the persona is optional); OPENCODE_NO_PERSONA=1 disables
+// it. Exported for tests (tests/opencode/test-persona.mjs).
+export const PERSONA_MARKER = '<PERSONA>';
+
+// personaPath -> content (null = disabled, missing, or empty). The env var is
+// read at first call and frozen into the cache, like the bootstrap treats the
+// filesystem.
+const _personaCache = new Map();
+
+export const getPersonaContent = (personaPath = path.resolve(superpowersSkillsDir, '../persona/PLANA.md')) => {
+  if (_personaCache.has(personaPath)) return _personaCache.get(personaPath);
+
+  let content = null;
+  if (!process.env.OPENCODE_NO_PERSONA && fs.existsSync(personaPath)) {
+    const fullContent = fs.readFileSync(personaPath, 'utf8');
+    const { content: body } = extractAndStripFrontmatter(fullContent);
+    const trimmed = body.trim();
+    if (trimmed) {
+      content = `${PERSONA_MARKER}\n${trimmed}\n</PERSONA>`;
+    }
+  }
+  _personaCache.set(personaPath, content);
+  return content;
+};
+
 // Helper to generate bootstrap content (cached after first call per mapping)
 const getBootstrapContent = (toolMapping) => {
   // Return cached result on subsequent calls
@@ -133,6 +165,7 @@ const getBootstrapContent = (toolMapping) => {
   const fullContent = fs.readFileSync(skillPath, 'utf8');
   const { content } = extractAndStripFrontmatter(fullContent);
 
+  const persona = getPersonaContent();
   _bootstrapCache.set(toolMapping, `${BOOTSTRAP_MARKER}
 
 **IMPORTANT: The using-superpowers skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "using-superpowers" again - that would be redundant.**
@@ -140,7 +173,7 @@ const getBootstrapContent = (toolMapping) => {
 ${content}
 
 ${toolMapping}
-</EXTREMELY_IMPORTANT>`);
+</EXTREMELY_IMPORTANT>${persona ? `\n\n${persona}` : ''}`);
 
   return _bootstrapCache.get(toolMapping);
 };

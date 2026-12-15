@@ -45,6 +45,7 @@ while [[ $# -gt 0 ]]; do
             echo "Tests:"
             echo "  test-plugin-loading.sh  Verify plugin installation and structure"
             echo "  test-bootstrap-caching.sh  Verify bootstrap content caching"
+            echo "  test-persona.sh  Verify persona injection (P.L.A.N.A fork)"
             echo "  test-session-bootstrap.sh  Verify session classification and lookup recovery"
             echo "  test-hook-registration.sh  Verify V2 bootstrap registers on context, compaction, generate"
             echo "  test-skill-registration.sh  Verify V2 skill registration contract (2.0.4 path field)"
@@ -64,6 +65,7 @@ done
 tests=(
     "test-plugin-loading.sh"
     "test-bootstrap-caching.sh"
+    "test-persona.sh"
     "test-session-bootstrap.sh"
     "test-hook-registration.sh"
     "test-skill-registration.sh"
