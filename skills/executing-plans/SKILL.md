@@ -74,15 +74,17 @@ superpowers:using-git-worktrees to create or verify one.
 Never start implementation on a main/master branch without your human
 partner's explicit consent.
 
-**Branch before your first edit.** Run `git branch --show-current`. If it
-prints `main` or `master`, create a branch for this plan before touching
-any file (a worktree via superpowers:using-git-worktrees, or at least
-`git switch -c <plan-file-basename>`), and make every commit there. This
-is not a stop: it needs no permission, so do it and keep going. Commit on
-main only when your human partner has said in so many words to work on
-main. "Execute the plan", "implement it" and "go ahead" are requests to do
-the work, not consent to put it on main. Name the branch in your final
-message.
+**Branch before your first edit — and commit nothing.** Run
+`git branch --show-current`. If it prints `main` or `master` and your
+human partner has not said in so many words to work on main, create a
+branch for this plan before touching any file (a worktree via
+superpowers:using-git-worktrees, or at least
+`git switch -c <plan-file-basename>`), and name it in your final message.
+"Execute the plan", "implement it" and "go ahead" are requests to do the
+work, not consent to put it on main. Branching is the only git state
+change you make on your own: this workflow never commits — the work
+stays in the working tree and becomes commits once, at the end, via
+superpowers:categorize-changes with your human partner's selection.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks the ledger already marks complete.
