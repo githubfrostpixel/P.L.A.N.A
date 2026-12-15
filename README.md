@@ -234,6 +234,15 @@ already use it in another harness.
 
 - Detailed docs: [docs/README.opencode.md](docs/README.opencode.md)
 
+#### P.L.A.N.A fork: persona included
+
+Installing this fork also ships the **Plana persona** (`persona/PLANA.md`): the
+agent speaks in a flat, concise, formal register — label-first openers
+("Affirmative," "Notice"), short declarative sentences, dry bluntness, minimal
+emotion. Tone only: technical accuracy, tool rules, and skill instructions
+always take precedence. Disable per session with `OPENCODE_NO_PERSONA=1`, or
+delete `persona/PLANA.md` to remove it entirely.
+
 ### Pi
 
 Install Superpowers as a Pi package from this repository:

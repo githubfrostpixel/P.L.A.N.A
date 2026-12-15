@@ -67,6 +67,16 @@ use skill tool to list skills
 use skill tool to load brainstorming
 ```
 
+## Persona (P.L.A.N.A fork)
+
+This fork ships an optional voice persona (`persona/PLANA.md` in the package
+root), injected by the plugin into every top-level session alongside the
+bootstrap: flat, concise, formal delivery — label-first openers ("Affirmative,"
+"Notice"), short declarative sentences, dry bluntness. It shapes tone only;
+technical accuracy, tool rules, and skill instructions take precedence. Disable
+it per session with `OPENCODE_NO_PERSONA=1`, or delete `persona/PLANA.md` from
+the installed package to remove it entirely.
+
 ## Updating
 
 OpenCode installs Superpowers through a git-backed package spec. Some OpenCode
